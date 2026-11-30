@@ -51,10 +51,15 @@ day; the engineering sophistication belongs in the published research.
 
 1. `npm ci` + typecheck + `astro build`
 2. Content conforms to schema; drafts (`status: draft`) excluded from output
+   and from every index (llms.txt, RSS, sitemap)
 3. Internal links resolve; RSS and sitemap are valid XML
 4. Every published article has a `.md` alternate and an `alternate` link tag
 5. No unexpected client JS on article pages
 6. Initial page weight under 100 KB compressed
+7. HTML and `.md` contain equivalent substantive content (agent/human parity,
+   not just existence of the alternate)
+8. Token counts per representation measured and reported at build time
+   (informational — measure, don't assume)
 
 Deploy: push to `main` → checks → `wrangler deploy` → fetch
 `/version.json` and compare the git SHA; mismatch fails the run.
@@ -62,9 +67,11 @@ Deploy: push to `main` → checks → `wrangler deploy` → fetch
 ## Launch order
 
 1. ✅ Scaffold repo (skills, hooks, AGENTS.md, `.nvmrc`)
-2. Minimal Astro site: typography, Writing · About · RSS, one stub post
+2. ✅ Minimal Astro site: typography, Writing · About · RSS, one stub post
    exercising the schema and one directive
-3. Agent-native endpoints: `.md` alternates, link tags, RSS, sitemap, `llms.txt`
+3. ✅ Agent-native endpoints: `.md` alternates, link tags, RSS, sitemap,
+   `llms.txt`, `robots.txt` (crawler policy intentional; training crawlers
+   allowed for now — revisit deliberately)
 4. CI workflow
 5. `wrangler.jsonc` + first deploy to a `workers.dev` preview URL
 6. DNS cutover (nameservers Porkbun → Cloudflare) and custom domain
@@ -87,4 +94,5 @@ switch at Porkbun, `wrangler login`, `CLOUDFLARE_API_TOKEN` Actions secret.
 | Code section | A collection of independent tools |
 | Monorepo workspaces | A second independent package |
 | Structured JSON metadata endpoints | A consumer that needs them |
-| `/research-review` skill | Written alongside the first real article draft |
+| `/research-review` skill | Written alongside the first real article draft. Calibrate on the editorial checklist: abstract, explicit research question, definitions, methodology, results, limitations, conclusions, pinned source references, original sources, reproduction instructions; diagrams have textual equivalents |
+| LLM-based agent-readiness evals (can models find/extract/cite/reproduce?) | After several articles |

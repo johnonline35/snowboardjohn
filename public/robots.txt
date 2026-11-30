@@ -1,0 +1,7 @@
+# Crawler policy is intentional (docs/plan.md): search indexing, AI search,
+# and user-directed research agents are all welcome. Revisit training
+# crawlers here if that preference changes.
+User-agent: *
+Allow: /
+
+Sitemap: https://snowboardjohn.dev/sitemap-index.xml

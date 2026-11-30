@@ -14,6 +14,13 @@ const { Content } = await render(post);
 ---
 
 <Base title={post.data.title} description={post.data.description}>
+  <link
+    slot="head"
+    rel="alternate"
+    type="text/markdown"
+    title="Markdown source of this article"
+    href={new URL(`/writing/${post.id}.md`, Astro.site)}
+  />
   <article>
     <header class="mb-10">
       <time
