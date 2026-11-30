@@ -30,6 +30,23 @@ day; the engineering sophistication belongs in the published research.
   should trace back to source code, evidence, or a reproducible implementation.
 - No tracking. Initial page weight under 100 KB compressed, excluding media.
 
+## Versions (researched against the npm registry, 2026-11-30)
+
+| Dependency | Version | Notes |
+| --- | --- | --- |
+| Node | 24.22.3 (`.nvmrc`) | LTS Krypton, installed locally; satisfies Astro (>=22.23.4) and wrangler (>=22.12) |
+| astro | ^7.4.13 | Latest stable |
+| @astrojs/rss | ^4.0.19 | |
+| @astrojs/sitemap | ^3.7.6 | |
+| @astrojs/check | ^0.9.12 | For `astro check` in CI |
+| tailwindcss + @tailwindcss/vite | ^4.3.5 | Vite plugin peer-compatible with Astro's vite 8 |
+| remark-directive | ^4.0.0 | + unist-util-visit ^5.2.0, hastscript ^9.0.3 for the directive plugin |
+| zod | — (none) | Astro 7 bundles zod ^4.6.7; content schemas import `z` from `astro:content` — adding our own copy would create a second source |
+| typescript | ^6.0.3 | Latest 6.x. TS 7 (native compiler, 7.0.2) deliberately avoided — jce-site hit problems with it; revisit later |
+| wrangler | ^4.169.1 | Dev dependency; CI deploys via `npx wrangler deploy` so the version is lockfile-pinned, not a marketplace action |
+| actions/checkout | v7 | |
+| actions/setup-node | v7 | |
+
 ## CI checks (all launch-day)
 
 1. `npm ci` + typecheck + `astro build`
