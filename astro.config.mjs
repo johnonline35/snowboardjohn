@@ -5,6 +5,43 @@ import tailwindcss from '@tailwindcss/vite';
 import remarkDirective from 'remark-directive';
 import remarkSiteDirectives from './src/lib/remark-site-directives.mjs';
 
+// Muted, high-contrast syntax palettes in the site's own colors:
+// alpine green for keywords/tags, rust for strings, slate blue for
+// functions and attributes. One theme per appearance mode.
+const syntaxTheme = (name, { fg, comment, green, rust, slate }) => ({
+  name,
+  type: name.endsWith('dark') ? 'dark' : 'light',
+  colors: {},
+  settings: [],
+  tokenColors: [
+    { settings: { foreground: fg } },
+    { scope: ['comment', 'punctuation.definition.comment'], settings: { foreground: comment, fontStyle: 'italic' } },
+    { scope: ['string', 'string.quoted', 'markup.quote'], settings: { foreground: rust } },
+    { scope: ['constant.numeric', 'constant.language', 'constant.character'], settings: { foreground: rust } },
+    { scope: ['keyword', 'storage.type', 'storage.modifier', 'keyword.operator'], settings: { foreground: green } },
+    { scope: ['entity.name.tag', 'markup.heading', 'punctuation.definition.heading'], settings: { foreground: green } },
+    { scope: ['entity.name.function', 'support.function', 'entity.other.attribute-name'], settings: { foreground: slate } },
+    { scope: ['variable', 'variable.parameter'], settings: { foreground: fg } },
+    { scope: ['punctuation', 'meta.brace'], settings: { foreground: comment } },
+  ],
+});
+
+const paperLight = syntaxTheme('paper-light', {
+  fg: '#3b3d37',
+  comment: '#8b8a81',
+  green: '#44604f',
+  rust: '#a2492c',
+  slate: '#4d6474',
+});
+
+const paperDark = syntaxTheme('paper-dark', {
+  fg: '#d6d4ca',
+  comment: '#84847b',
+  green: '#86a893',
+  rust: '#d07a53',
+  slate: '#8ba3b6',
+});
+
 export default defineConfig({
   site: 'https://snowboardjohn.dev',
   integrations: [sitemap()],
@@ -14,7 +51,7 @@ export default defineConfig({
   markdown: {
     remarkPlugins: [remarkDirective, remarkSiteDirectives],
     shikiConfig: {
-      themes: { light: 'everforest-light', dark: 'everforest-dark' },
+      themes: { light: paperLight, dark: paperDark },
     },
   },
 });

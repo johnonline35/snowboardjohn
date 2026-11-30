@@ -12,9 +12,11 @@ interface Props {
   /** When set, the header's right side shows [.md] [source] instead of nav */
   mdUrl?: string;
   sourceUrl?: string;
+  /** Container width class; article pages use the wider reading measure */
+  width?: string;
 }
 
-const { title, description, crumb, mdUrl, sourceUrl } = Astro.props;
+const { title, description, crumb, mdUrl, sourceUrl, width = 'max-w-2xl' } = Astro.props;
 const repo = 'https://github.com/johnonline35/snowboardjohn';
 ---
 
@@ -34,7 +36,7 @@ const repo = 'https://github.com/johnonline35/snowboardjohn';
     />
     <slot name="head" />
   </head>
-  <body class="mx-auto max-w-2xl px-5">
+  <body class:list={['mx-auto px-5', width]}>
     <header
       class="flex items-baseline justify-between border-b border-[var(--c-border)] pt-7 pb-4"
     >

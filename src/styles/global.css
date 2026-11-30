@@ -59,7 +59,7 @@ a:hover {
   font-family: var(--font-mono);
   font-size: 0.6875rem;
   font-weight: 400;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--c-muted);
 }
@@ -70,8 +70,8 @@ a:hover {
 
 .prose {
   font-family: var(--font-serif);
-  font-size: 1.0625rem;
-  line-height: 1.72;
+  font-size: 1.125rem;
+  line-height: 1.65;
 }
 
 .prose > * + * {
@@ -134,12 +134,12 @@ a:hover {
 
 .prose :not(pre) > code {
   background: var(--c-note-bg);
-  border: 1px solid var(--c-border);
-  border-radius: 2px;
-  padding: 0.1em 0.3em;
+  border-radius: 3px;
+  padding: 0.12em 0.35em;
 }
 
 .prose pre {
+  position: relative;
   border: 1px solid var(--c-border);
   border-radius: 2px;
   padding: 1rem 1.2rem;
@@ -148,6 +148,19 @@ a:hover {
   line-height: 1.6;
   /* Code sits on the paper's own tint, not the theme's slab background. */
   background: var(--c-note-bg) !important;
+}
+
+/* Discreet language label, from Astro's data-language attribute. */
+.prose pre:not([data-language='plaintext'])::after {
+  content: attr(data-language);
+  position: absolute;
+  top: 0.55rem;
+  right: 0.8rem;
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--c-muted);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -174,14 +187,14 @@ a:hover {
   width: 100%;
   border-collapse: collapse;
   font-family: var(--font-sans);
-  font-size: 0.9rem;
-  line-height: 1.5;
+  font-size: 0.875rem;
+  line-height: 1.45;
 }
 
 .prose th,
 .prose td {
   border-bottom: 1px solid var(--c-border);
-  padding: 0.5em 0.9em 0.5em 0;
+  padding: 0.4em 0.75em 0.4em 0;
   text-align: left;
   vertical-align: top;
 }
