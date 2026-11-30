@@ -92,6 +92,11 @@ function shingles(text, size = 5) {
 test('no client JavaScript anywhere in dist', () => {
   const js = walk(DIST).filter((path) => path.endsWith('.js'));
   assert.deepEqual(js, [], `unexpected JS shipped: ${js.join(', ')}`);
+  // Script files are not the only vector: inline <script> tags count too.
+  for (const file of htmlFiles) {
+    const html = readFileSync(file, 'utf-8');
+    assert.ok(!/<script\b/i.test(html), `${file}: inline <script> shipped`);
+  }
 });
 
 test('published articles emit every representation', () => {

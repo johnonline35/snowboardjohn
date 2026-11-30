@@ -33,7 +33,7 @@ const sourceUrl = `https://github.com/johnonline35/snowboardjohn/blob/main/src/c
   <article>
     <header class="pt-10">
       <p class="annotation">
-        Research note {numbers.get(post.id)} / {post.data.tags[0] ?? 'notes'}
+        {post.data.kind} note {numbers.get(post.id)} / {post.data.tags[0] ?? 'notes'}
       </p>
       <h1 class="mt-2 text-[1.75rem] leading-tight font-bold tracking-tight">
         {post.data.title}

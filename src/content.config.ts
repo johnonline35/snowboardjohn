@@ -11,6 +11,9 @@ const writing = defineCollection({
     published: z.coerce.date(),
     updated: z.coerce.date().optional(),
     status: z.enum(['draft', 'published']).default('draft'),
+    // Honest classification: an engineering note documents an implementation;
+    // a research note reports an experiment or finding.
+    kind: z.enum(['engineering', 'research']).default('engineering'),
     tags: z.array(z.string()).default([]),
     // Research provenance: renders the article's footer linking claim → evidence.
     research: z
