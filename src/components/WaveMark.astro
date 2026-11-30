@@ -1,20 +1,29 @@
 ---
-// Decorative signature: a fan of thin ridge-lines, like a wireframe
-// mountain surface. Pure inline SVG, no scripts, stroke-only.
-const lines = Array.from({ length: 13 }, (_, i) => {
-  const t = i / 12;
-  const y = (a: number, b: number) => (a + (b - a) * t).toFixed(1);
-  return `M 0 ${y(34, 64)} C 42 ${y(6, 52)}, 66 ${y(76, 30)}, 104 ${y(40, 58)} S 168 ${y(10, 44)}, 200 ${y(30, 62)}`;
+// Signature ridge-line field, full container width: a tight bundle at the
+// left edge, one crossing node, a broad swell, and an even fan running off
+// the right. Pure inline SVG, stroke-only, no scripts. In dark mode the
+// pale lines on dark ground read like a wireframe mountain surface.
+const N = 16;
+const lines = Array.from({ length: N }, (_, i) => {
+  const t = i / (N - 1);
+  // Left bundle: tight. Peak: order inverted (the crossing). After the
+  // peak the ordering stays inverted, so the lines run parallel.
+  const yL = (206 + t * 48).toFixed(1);
+  const yP = (46 + (1 - t) * 42).toFixed(1);
+  const yT = (152 + (1 - t) * 96).toFixed(1);
+  const yR = (36 + (1 - t) * 148).toFixed(1);
+  return `M 0 ${yL} C 120 ${yL}, 180 ${yP}, 310 ${yP} S 540 ${yT}, 690 ${yT} S 1010 ${yR}, 1200 ${yR}`;
 });
 ---
 
 <svg
-  viewBox="0 0 200 84"
+  viewBox="0 0 1200 280"
   role="presentation"
   aria-hidden="true"
   fill="none"
-  stroke="var(--c-muted)"
-  stroke-width="0.8"
+  stroke="var(--c-accent)"
+  stroke-width="1.1"
+  class="block w-full"
 >
-  {lines.map((d, i) => <path d={d} opacity={0.35 + (i / 12) * 0.45} />)}
+  {lines.map((d, i) => <path d={d} opacity={0.22 + (i / (N - 1)) * 0.5} />)}
 </svg>

@@ -12,32 +12,28 @@ const year = posts[0]?.data.published.getUTCFullYear() ?? new Date().getUTCFullY
   title="snowboardjohn.dev"
   description="Notes on agent systems, inference infrastructure and software engineering."
 >
-  <div class="grid grid-cols-[1fr_auto] items-center gap-10 pt-12 pb-10">
-    <div>
-      <p class="annotation">Independent engineering notes</p>
-      <h1 class="mt-2 text-[2.1rem] leading-tight font-bold tracking-tight">
-        John Childs-Eddy
-      </h1>
-      <p
-        class="mt-3 font-[family-name:var(--font-serif)] text-[1.0625rem] text-[var(--c-muted)]"
-      >
-        Investigating agent execution, inference systems and the architecture of
-        intelligent software.
-      </p>
-      <p class="annotation mt-3 !tracking-[0.08em] !normal-case">
-        Sydney, Australia — 33.87° S, 151.21° E
-      </p>
-    </div>
-    <div class="hidden w-44 sm:block" aria-hidden="true">
-      <WaveMark />
-    </div>
+  <div class="pt-8" aria-hidden="true">
+    <WaveMark />
+  </div>
+  <div class="pt-8 pb-8">
+    <h1 class="text-[2.1rem] leading-tight font-bold tracking-tight">
+      John Childs-Eddy
+    </h1>
+    <p
+      class="mt-3 font-[family-name:var(--font-serif)] text-[1.125rem] text-[var(--c-muted)] italic"
+    >
+      Field notes on intelligent systems.
+    </p>
+    <p class="annotation mt-3 !tracking-[0.08em] !normal-case">
+      Sydney, Australia — 33.87° S, 151.21° E
+    </p>
   </div>
 
   <div
     class="annotation flex items-baseline justify-between border-t border-[var(--c-border)] pt-4"
   >
-    <span>01 / Recent writing</span>
-    <span>{year}</span>
+    <span>Systems / Models / Experiments</span>
+    <span>Est. {year}</span>
   </div>
 
   <ul class="divide-y divide-[var(--c-border)]">
