@@ -22,15 +22,21 @@ const { Content } = await render(post);
     href={new URL(`/writing/${post.id}.md`, Astro.site)}
   />
   <article>
-    <header class="mb-10">
-      <time
-        datetime={post.data.published.toISOString()}
-        class="text-[0.8125rem] text-[var(--c-muted)]"
+    <header class="mb-10 pt-10">
+      <p class="annotation">
+        Research notes ·{' '}
+        <time datetime={post.data.published.toISOString()}>
+          {formatDate(post.data.published)}
+        </time>
+      </p>
+      <h1 class="mt-2 text-[1.75rem] leading-tight font-bold tracking-tight">
+        {post.data.title}
+      </h1>
+      <p
+        class="mt-3 font-[family-name:var(--font-serif)] text-[1.0625rem] text-[var(--c-muted)] italic"
       >
-        {formatDate(post.data.published)}
-      </time>
-      <h1 class="mt-1 text-[1.6rem] font-bold tracking-tight">{post.data.title}</h1>
-      <p class="mt-2 text-[var(--c-muted)]">{post.data.description}</p>
+        {post.data.description}
+      </p>
     </header>
     <div class="prose">
       <Content />

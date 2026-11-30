@@ -1,0 +1,33 @@
+---
+// Decorative alpine signature: topographic contours around a summit marker.
+// Pure inline SVG, no scripts; concentric contours are one path scaled about
+// the summit so they nest like a real contour plot.
+const contour =
+  'M 30 118 C 8 96, 16 68, 44 56 C 64 47, 80 30, 106 23 C 136 15, 166 28, 179 51 C 191 72, 186 96, 165 111 C 139 129, 58 133, 30 118 Z';
+const summit = { x: 116, y: 62 };
+const rings = [1, 0.78, 0.58, 0.4, 0.25];
+---
+
+<svg
+  viewBox="0 0 200 140"
+  role="presentation"
+  aria-hidden="true"
+  fill="none"
+  stroke="var(--c-accent)"
+  stroke-width="1"
+>
+  {
+    rings.map((s, i) => (
+      <path
+        d={contour}
+        opacity={0.18 + i * 0.13}
+        transform={`translate(${summit.x} ${summit.y}) scale(${s}) translate(${-summit.x} ${-summit.y})`}
+      />
+    ))
+  }
+  <path
+    d={`M ${summit.x} ${summit.y - 7} L ${summit.x - 5} ${summit.y + 3} L ${summit.x + 5} ${summit.y + 3} Z`}
+    fill="var(--c-warm)"
+    stroke="none"
+  />
+</svg>

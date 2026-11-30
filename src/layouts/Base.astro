@@ -1,4 +1,7 @@
 ---
+import '@fontsource-variable/geist';
+import '@fontsource-variable/source-serif-4';
+import '@fontsource/ibm-plex-mono/400.css';
 import '../styles/global.css';
 
 interface Props {
@@ -25,33 +28,31 @@ const { title, description } = Astro.props;
     />
     <slot name="head" />
   </head>
-  <body class="mx-auto max-w-3xl px-6">
+  <body class="mx-auto max-w-2xl px-5">
     <header
-      class="flex items-baseline justify-between border-b border-[var(--c-border)] pt-8 pb-6"
+      class="flex items-baseline justify-between border-b border-[var(--c-border)] pt-7 pb-4"
     >
-      <a href="/" class="text-[1.05rem] font-semibold !text-[var(--c-text)]"
+      <a href="/" class="text-[0.9375rem] font-semibold !text-[var(--c-text)]"
         >snowboardjohn.dev</a
       >
-      <nav class="text-[0.9375rem] text-[var(--c-muted)]">
+      <nav class="text-[0.875rem] text-[var(--c-muted)]">
         <a href="/about/" class="!text-inherit hover:!text-[var(--c-text)]">About</a>
-        <span aria-hidden="true"> · </span>
+        <span aria-hidden="true" class="mx-1 text-[var(--c-border)]">/</span>
         <a
           href="https://github.com/johnonline35/snowboardjohn"
           class="!text-inherit hover:!text-[var(--c-text)]">GitHub</a
         >
-        <span aria-hidden="true"> · </span>
+        <span aria-hidden="true" class="mx-1 text-[var(--c-border)]">/</span>
         <a href="/rss.xml" class="!text-inherit hover:!text-[var(--c-text)]">RSS</a>
       </nav>
     </header>
     <main class="pb-4">
       <slot />
     </main>
-    <footer
-      class="border-t border-[var(--c-border)] py-8 text-[0.9375rem] text-[var(--c-muted)]"
-    >
+    <footer class="annotation border-t border-[var(--c-border)] py-7">
       Static HTML · <a
         href="https://github.com/johnonline35/snowboardjohn"
-        class="!text-inherit hover:!text-[var(--c-text)]">Open source</a
+        class="!text-inherit underline hover:!text-[var(--c-text)]">Open source</a
       > · No tracking
     </footer>
   </body>

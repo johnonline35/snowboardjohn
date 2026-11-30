@@ -18,14 +18,14 @@ const rows = [
 ].filter((row): row is { label: string; href?: string; text: string } => Boolean(row));
 ---
 
-<footer class="mt-12 rounded-lg border border-[var(--c-border)] p-5 text-[0.875rem]">
-  <h2 class="font-semibold">Research provenance</h2>
-  <dl class="mt-3 space-y-1">
+<footer class="mt-14 border-t border-[var(--c-border)] pt-5 pb-2">
+  <h2 class="annotation">Research provenance</h2>
+  <dl class="mt-3 space-y-1.5 font-[family-name:var(--font-mono)] text-[0.8125rem]">
     {
       rows.map((row) => (
-        <div class="flex gap-3">
-          <dt class="w-24 shrink-0 text-[var(--c-muted)]">{row.label}</dt>
-          <dd>{row.href ? <a href={row.href}>{row.text}</a> : <code>{row.text}</code>}</dd>
+        <div class="flex gap-4">
+          <dt class="annotation w-24 shrink-0 !tracking-[0.08em]">{row.label}</dt>
+          <dd>{row.href ? <a href={row.href}>{row.text}</a> : row.text}</dd>
         </div>
       ))
     }
