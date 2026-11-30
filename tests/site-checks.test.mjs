@@ -44,6 +44,9 @@ function normalizeTypography(text) {
     .replace(/[–—]/g, '-')
     .replace(/…/g, '...')
     .replace(/\s+/g, ' ')
+    // Tag-stripping detaches punctuation from inline code ("writing/ .");
+    // rejoin it on both sides so the comparison is markup-independent.
+    .replace(/\s+([.,:;!?])/g, '$1')
     .toLowerCase()
     .trim();
 }
@@ -70,6 +73,8 @@ function htmlText(html) {
     html
       .replace(/<(script|style)[\s\S]*?<\/\1>/gi, ' ')
       .replace(/<[^>]+>/g, ' ')
+      .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
+      .replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)))
       .replace(/&amp;/g, '&')
       .replace(/&lt;/g, '<')
       .replace(/&gt;/g, '>')

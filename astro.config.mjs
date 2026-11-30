@@ -14,7 +14,7 @@ export default defineConfig({
   markdown: {
     remarkPlugins: [remarkDirective, remarkSiteDirectives],
     shikiConfig: {
-      theme: 'github-dark',
+      themes: { light: 'everforest-light', dark: 'everforest-dark' },
     },
   },
 });

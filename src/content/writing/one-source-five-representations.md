@@ -1,6 +1,6 @@
 ---
 title: Publishing Markdown for humans and agents
-description: How this site publishes a single Markdown file for humans and agents.
+description: Notes on the publishing pipeline behind this site.
 published: 2026-11-30
 status: published
 listed: false

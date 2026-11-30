@@ -146,6 +146,15 @@ a:hover {
   overflow-x: auto;
   font-size: 0.8125rem;
   line-height: 1.6;
+  /* Code sits on the paper's own tint, not the theme's slab background. */
+  background: var(--c-note-bg) !important;
+}
+
+@media (prefers-color-scheme: dark) {
+  .prose .astro-code,
+  .prose .astro-code span {
+    color: var(--shiki-dark) !important;
+  }
 }
 
 .prose blockquote {

@@ -49,7 +49,11 @@ const sourceUrl = `https://github.com/johnonline35/snowboardjohn/blob/main/src/c
         </time>
         {' '}· {readingMinutes(post.body)} min read
       </p>
-      {post.data.research && <ResearchFooter research={post.data.research} />}
+      {
+        post.data.kind === 'research' && post.data.research && (
+          <ResearchFooter research={post.data.research} />
+        )
+      }
     </header>
     <div class="prose mt-10">
       <Content />
