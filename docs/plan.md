@@ -76,8 +76,10 @@ Deploy: push to `main` → checks → `wrangler deploy` → fetch
 5. ✅ `wrangler.jsonc` + first deploy — live at
    https://snowboardjohn.johnchildseddy.workers.dev; CI deploys on green
    checks and fails the run unless `version.json` serves the pushed SHA
-6. DNS cutover (nameservers Porkbun → Cloudflare) and custom domain
-7. End-to-end verification against https://snowboardjohn.dev
+6. ✅ DNS cutover — zone active on Cloudflare, custom domain attached,
+   certificate issued; Porkbun parking records deleted during zone import
+7. ✅ End-to-end verified: CI's verify step gates every deploy on
+   https://snowboardjohn.dev/version.json serving the pushed SHA
 
 Account steps John does when reached: Cloudflare account + zone, nameserver
 switch at Porkbun, `wrangler login`, `CLOUDFLARE_API_TOKEN` Actions secret.
