@@ -1,4 +1,6 @@
 ---
+// "Research artefacts" box: the article's claim → evidence links, shown
+// under the article header per the design mocks.
 interface Props {
   research: {
     repository?: string;
@@ -10,24 +12,35 @@ interface Props {
 
 const { research } = Astro.props;
 
-const rows = [
-  research.repository && { label: 'Source', href: research.repository, text: research.repository.replace(/^https?:\/\//, '') },
-  research.commit && { label: 'Commit', text: research.commit },
-  research.experiment && { label: 'Experiment', text: research.experiment },
-  research.dataset && { label: 'Dataset', href: research.dataset, text: research.dataset },
-].filter((row): row is { label: string; href?: string; text: string } => Boolean(row));
+const links = [
+  research.repository && { label: 'Source repository', href: research.repository },
+  research.dataset && { label: 'Raw observations', href: research.dataset },
+].filter((l): l is { label: string; href: string } => Boolean(l));
+
+const facts = [
+  research.commit && `Commit: ${research.commit}`,
+  research.experiment && `Experiment: ${research.experiment}`,
+].filter(Boolean);
 ---
 
-<footer class="mt-14 border-t border-[var(--c-border)] pt-5 pb-2">
-  <h2 class="annotation">Research provenance</h2>
-  <dl class="mt-3 space-y-1.5 font-[family-name:var(--font-mono)] text-[0.8125rem]">
+<aside class="mt-7 bg-[var(--c-note-bg)] px-5 py-4">
+  <h2 class="text-[0.9375rem] font-semibold">Research artefacts</h2>
+  <ul
+    class="mt-2.5 grid gap-x-8 gap-y-1.5 font-[family-name:var(--font-mono)] text-[0.8125rem] sm:grid-cols-2"
+  >
     {
-      rows.map((row) => (
-        <div class="flex gap-4">
-          <dt class="annotation w-24 shrink-0 !tracking-[0.08em]">{row.label}</dt>
-          <dd>{row.href ? <a href={row.href}>{row.text}</a> : row.text}</dd>
-        </div>
+      links.map((link) => (
+        <li>
+          <a href={link.href}>
+            <span aria-hidden="true">↗</span> {link.label}
+          </a>
+        </li>
       ))
     }
-  </dl>
-</footer>
+  </ul>
+  {
+    facts.length > 0 && (
+      <p class="annotation mt-3 !tracking-[0.08em] !normal-case">{facts.join(' · ')}</p>
+    )
+  }
+</aside>

@@ -7,9 +7,15 @@ import '../styles/global.css';
 interface Props {
   title: string;
   description: string;
+  /** Breadcrumb segment after the site name, e.g. "writing" */
+  crumb?: string;
+  /** When set, the header's right side shows [.md] [source] instead of nav */
+  mdUrl?: string;
+  sourceUrl?: string;
 }
 
-const { title, description } = Astro.props;
+const { title, description, crumb, mdUrl, sourceUrl } = Astro.props;
+const repo = 'https://github.com/johnonline35/snowboardjohn';
 ---
 
 <!doctype html>
@@ -32,28 +38,67 @@ const { title, description } = Astro.props;
     <header
       class="flex items-baseline justify-between border-b border-[var(--c-border)] pt-7 pb-4"
     >
-      <a href="/" class="text-[0.9375rem] font-semibold !text-[var(--c-text)]"
-        >snowboardjohn.dev</a
-      >
-      <nav class="text-[0.875rem] text-[var(--c-muted)]">
-        <a href="/about/" class="!text-inherit hover:!text-[var(--c-text)]">About</a>
-        <span aria-hidden="true" class="mx-1 text-[var(--c-border)]">/</span>
-        <a
-          href="https://github.com/johnonline35/snowboardjohn"
-          class="!text-inherit hover:!text-[var(--c-text)]">GitHub</a
-        >
-        <span aria-hidden="true" class="mx-1 text-[var(--c-border)]">/</span>
-        <a href="/rss.xml" class="!text-inherit hover:!text-[var(--c-text)]">RSS</a>
-      </nav>
+      <span class="text-[0.9375rem] text-[var(--c-muted)]">
+        <a href="/" class="font-semibold !text-[var(--c-text)]">snowboardjohn.dev</a>
+        {
+          crumb && (
+            <>
+              <span aria-hidden="true"> / </span>
+              <span>{crumb}</span>
+            </>
+          )
+        }
+      </span>
+      {
+        mdUrl ? (
+          <nav class="font-[family-name:var(--font-mono)] text-[0.8125rem] text-[var(--c-muted)]">
+            <a href={mdUrl} class="!text-inherit hover:!text-[var(--c-accent)]">
+              [.md]
+            </a>
+            {' '}
+            <a href={sourceUrl ?? repo} class="!text-inherit hover:!text-[var(--c-accent)]">
+              [source]
+            </a>
+          </nav>
+        ) : (
+          <nav class="text-[0.875rem] text-[var(--c-muted)]">
+            <a href="/about/" class="!text-inherit hover:!text-[var(--c-text)]">
+              About
+            </a>
+            <span aria-hidden="true" class="mx-1 text-[var(--c-border)]">
+              /
+            </span>
+            <a href={repo} class="!text-inherit hover:!text-[var(--c-text)]">
+              GitHub
+            </a>
+            <span aria-hidden="true" class="mx-1 text-[var(--c-border)]">
+              /
+            </span>
+            <a href="/rss.xml" class="!text-inherit hover:!text-[var(--c-text)]">
+              RSS
+            </a>
+          </nav>
+        )
+      }
     </header>
     <main class="pb-4">
       <slot />
     </main>
-    <footer class="annotation border-t border-[var(--c-border)] py-7">
-      Static HTML · <a
-        href="https://github.com/johnonline35/snowboardjohn"
-        class="!text-inherit underline hover:!text-[var(--c-text)]">Open source</a
-      > · No tracking
+    <footer
+      class="annotation flex flex-wrap items-baseline justify-between gap-y-2 border-t border-[var(--c-border)] py-7"
+    >
+      <span>
+        <a href={repo} class="!text-inherit underline hover:!text-[var(--c-text)]">GitHub</a
+        > / <a href="/rss.xml" class="!text-inherit underline hover:!text-[var(--c-text)]"
+          >RSS</a
+        > / <a
+          href="/llms.txt"
+          class="!text-inherit underline hover:!text-[var(--c-text)]">Markdown index</a
+        > / <a href={repo} class="!text-inherit underline hover:!text-[var(--c-text)]"
+          >Source</a
+        >
+      </span>
+      <span>Static HTML · No tracking</span>
     </footer>
   </body>
 </html>
