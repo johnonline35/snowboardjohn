@@ -7,8 +7,9 @@ import contourpy
 from scipy.ndimage import gaussian_filter
 
 URL = 'https://elevation-tiles-prod.s3.amazonaws.com/skadi/N50/N50W123.hgt.gz'
-# Geographic crop encompasses both mountains and the intervening valley.
-WEST, SOUTH, EAST, NORTH = -122.985, 50.045, -122.825, 50.145
+# Tight crop on the Whistler and Blackcomb summits; a wider crop pulls in
+# valley clutter that turns to noise at illustration size.
+WEST, SOUTH, EAST, NORTH = -122.975, 50.04, -122.862, 50.122
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
@@ -25,12 +26,12 @@ def main():
     ix=np.flatnonzero((lon>=WEST)&(lon<=EAST)); iy=np.flatnonzero((lat>=SOUTH)&(lat<=NORTH))
     z=z[np.ix_(iy,ix)]; z[z==-32768]=np.nan
     if not np.isfinite(z).all(): raise ValueError('Unexpected missing elevation data')
-    z=gaussian_filter(z,1.25)
+    z=gaussian_filter(z,2.5)  # calm the curves: this is an illustration, not a chart
     # Equirectangular local projection: correct longitude distance at this latitude.
     width=640; height=round(width*(NORTH-SOUTH)/((EAST-WEST)*np.cos(np.deg2rad((NORTH+SOUTH)/2))))
     x=(lon[ix]-WEST)/(EAST-WEST)*width; y=(NORTH-lat[iy])/(NORTH-SOUTH)*height
     cg=contourpy.contour_generator(x=x,y=y,z=z)
-    out=[f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" role="img" aria-labelledby="title desc">', '<title id="title">Whistler and Blackcomb topography</title>', '<desc id="desc">North-up elevation contours at 100 metre intervals, derived from Mapzen Terrain Tiles. Decorative map, not for navigation.</desc>', '<defs><radialGradient id="fade"><stop offset="0.55" stop-color="white"/><stop offset="1" stop-color="black"/></radialGradient><mask id="edge"><rect width="100%" height="100%" fill="url(#fade)"/></mask></defs>', '<g fill="none" stroke="#526d5b" stroke-linecap="round" stroke-linejoin="round" mask="url(#edge)">']
+    out=[f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" role="img" aria-labelledby="title desc">', '<title id="title">Whistler and Blackcomb topography</title>', '<desc id="desc">North-up elevation contours at 100 metre intervals, derived from Mapzen Terrain Tiles. Decorative map, not for navigation.</desc>', '<g fill="none" stroke="#526d5b" stroke-linecap="round" stroke-linejoin="round">']
     for level in range(700,3000,100):
         paths=[]
         for line in cg.lines(level):
@@ -39,7 +40,7 @@ def main():
             # hundred px, so DEM-native point density is invisible weight.
             pts=np.vstack([line[::3], line[-1:]])
             paths.append('M'+'L'.join(f'{px:.0f},{py:.0f}' for px,py in pts))
-        if paths: out.append(f'<path d="{" ".join(paths)}" stroke-width="{1.25 if level%500==0 else .7}" opacity="{.75 if level%500==0 else .48}"/>')
+        if paths: out.append(f'<path d="{" ".join(paths)}" stroke-width="{1.6 if level%500==0 else .9}" opacity="{1 if level%500==0 else .72}"/>')
     out.extend(['</g>','<!-- Source: Mapzen Terrain Tiles / AWS Open Data. https://github.com/tilezen/joerd/blob/master/docs/attribution.md -->','</svg>'])
     Path(a.output).write_text('\n'.join(out)); print(f'Wrote {a.output}')
 if __name__=='__main__': main()

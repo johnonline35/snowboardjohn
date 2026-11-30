@@ -27,7 +27,9 @@ const year = posts[0]?.data.published.getUTCFullYear() ?? new Date().getUTCFullY
       </p>
     </div>
     <figure class="hidden w-52 sm:block">
-      <WhistlerMark />
+      <div class="border border-[var(--c-border)]">
+        <WhistlerMark />
+      </div>
       <figcaption class="annotation mt-2 text-right !text-[0.625rem] leading-relaxed">
         Whistler–Blackcomb, BC<br />Contour interval: 100 m
       </figcaption>
