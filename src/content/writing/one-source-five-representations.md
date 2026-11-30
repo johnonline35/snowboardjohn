@@ -1,5 +1,5 @@
 ---
-title: One source, five outputs
+title: Publishing Markdown for humans and agents
 description: How this site publishes a single Markdown file for humans and agents.
 published: 2026-11-30
 status: published
@@ -9,69 +9,59 @@ research:
   repository: https://github.com/johnonline35/snowboardjohn
 ---
 
-Most websites are built for humans, and agents are left to scrape meaning out
-of the HTML. This site is built for both from the start, and the mechanism is
-deliberately boring: there is exactly one source of truth per article — a
-plain Markdown file — and everything else derives from it at build time.
+I wanted agents to be able to read this blog without extracting content from
+HTML. Each article is a plain Markdown file with schema-validated
+frontmatter. Astro handles the rest at build time.
 
-## The pipeline
+Articles live in `src/content/writing/`. The build produces:
 
-Each article in `src/content/writing/` carries schema-validated frontmatter
-and a Markdown body. One build produces five outputs:
-
-| Output | Where |
+| Output | Path |
 | --- | --- |
-| HTML page | `/writing/<slug>/` |
-| Markdown alternate | `/writing/<slug>.md` — the source file, verbatim |
+| HTML | `/writing/<slug>/` |
+| Markdown | `/writing/<slug>.md` |
 | RSS | `/rss.xml` |
 | Sitemap | `/sitemap-index.xml` |
 | Agent index | `/llms.txt` |
 
-The first two are representations of the article itself; the other three are
-discovery surfaces for the site, derived from the same schema.
+The Markdown endpoint reads the original source file, including its
+frontmatter. Each HTML page links to its Markdown counterpart:
 
-The Markdown alternate is not generated — it *is* the source file. There is no
-HTML-to-Markdown conversion step that can drift, because there is nothing to
-convert. One source does not by itself guarantee the rendered HTML preserves
-the source's meaning, so a build check compares the two representations
-directly: at least 90% of the Markdown's five-word shingles must appear in
-the HTML's extracted text, or the build fails. Each HTML page advertises its
-alternate with a `<link rel="alternate" type="text/markdown">` tag, so an
-agent that lands on the HTML can discover the representation meant for it.
+```html
+<link rel="alternate" type="text/markdown"
+      href="/writing/one-source-five-representations.md">
+```
 
-## Why not MDX
+I added a CI check to catch content lost during HTML rendering. It
+normalises both documents and compares consecutive sequences of five words.
+At least 90% of the Markdown sequences must appear in the extracted HTML
+text for the check to pass.
 
-MDX would make interactivity easy, but it makes the source file worse as a
-document: an agent reading raw MDX gets imports, JSX expressions, and
-component references it cannot interpret. Plain Markdown with build-time
-directives keeps the source portable:
+It's a fairly crude check, but it should catch substantial omissions.
 
+I considered MDX for interactive articles, but the raw files would contain
+imports, JSX and references to components that aren't available to the
+reader.
+
+Instead, I use Markdown directives with a small remark plugin:
+
+```markdown
 :::note
-This box is a `:::note` directive. In the HTML it renders as the aside you are
-reading; in the raw Markdown it is just a fenced block of readable text. Every
-directive on this site must degrade this way — the fallback is the content,
-not a placeholder.
+This content is readable in both formats.
 :::
+```
 
-Interactive directives added later — simulators, trace players, dataset
-explorers — follow the same contract: the directive's children are its static
-fallback, with a description and a link to the underlying data, so nothing is
-lost in the Markdown representation.
+The plugin renders this as an HTML aside. In the Markdown file, the text
+remains readable without processing the directive.
 
-## Reading without JavaScript
+I plan to use the same approach for interactive experiments. A trace
+visualisation, for example, would include a written description of the trace
+and a link to the underlying data.
 
-Article pages ship zero client-side JavaScript — no script files in the build
-output and no inline scripts in any page — enforced by CI rather than by
-intention. Interactive components, when they arrive, will load on demand as
-islands inside directive-mounted slots — the page reads completely without
-them.
+The site currently ships no client-side JavaScript. CI checks the build
+output for JavaScript files and inline scripts.
 
-Whether agents actually discover, read, or cite this content better because
-of the architecture is, for now, a design hypothesis rather than a
-demonstrated outcome — one the build is instrumented to start measuring,
-beginning with per-representation token counts.
+When I need interactive components, I'll load them independently of the
+article. Everything else will remain static.
 
-Every substantial claim on this site should trace back to source code,
-experimental evidence, or a reproducible implementation. For this article the
-evidence is the repository in the footer below: the entire mechanism described
-here is in it.
+The [source code](https://github.com/johnonline35/snowboardjohn) is
+available on GitHub.
