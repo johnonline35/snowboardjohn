@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import portrait from '../assets/portrait.jpg';
 import { publishedArticles, formatDate } from '../lib/writing';
 
-const posts = await publishedArticles();
+const posts = (await publishedArticles()).filter((post) => post.data.listed);
 ---
 
 <Base
@@ -58,11 +58,13 @@ const posts = await publishedArticles();
     </div>
   </div>
 
-  <h2
-    class="border-t border-[var(--c-border)] pt-4 text-[0.9375rem] font-semibold"
-  >
-    Writing
-  </h2>
+  {
+    posts.length > 0 && (
+      <h2 class="border-t border-[var(--c-border)] pt-4 text-[0.9375rem] font-semibold">
+        Writing
+      </h2>
+    )
+  }
 
   <ul class="divide-y divide-[var(--c-border)]">
     {

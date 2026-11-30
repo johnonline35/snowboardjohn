@@ -3,6 +3,7 @@ title: One source, five outputs
 description: How this site publishes a single Markdown file for humans and agents.
 published: 2026-11-30
 status: published
+listed: false
 tags: [meta, agents]
 research:
   repository: https://github.com/johnonline35/snowboardjohn
