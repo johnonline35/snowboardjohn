@@ -11,8 +11,8 @@ export async function GET(context: APIContext) {
     '# snowboardjohn.dev',
     '',
     '> Notes on agent systems, inference infrastructure and software engineering,',
-    '> by John Childs-Eddy. Every article is published as plain Markdown; the',
-    '> `.md` URL below is the canonical source file, served verbatim.',
+    '> by John Childs-Eddy. Each entry links the article\'s Markdown source file,',
+    '> served verbatim.',
     '',
     '## Writing',
     '',
@@ -24,7 +24,7 @@ export async function GET(context: APIContext) {
     '## Optional',
     '',
     `- [RSS feed](${site}/rss.xml)`,
-    `- [About the author](${site}/about/)`,
+    `- [About](${site}/about/)`,
     '',
   ];
 
