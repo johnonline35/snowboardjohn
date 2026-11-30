@@ -24,3 +24,35 @@ jobs:
           GIT_SHA: ${{ github.sha }}
       - run: npm test
       - run: node scripts/token-report.mjs
+
+  deploy:
+    needs: checks
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+        env:
+          GIT_SHA: ${{ github.sha }}
+      - run: npx wrangler deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      - name: Verify deploy serves the pushed SHA
+        # Until the DNS cutover (step 6), production is the workers.dev URL.
+        run: |
+          for i in $(seq 1 20); do
+            live="$(curl -sf https://snowboardjohn.johnchildseddy.workers.dev/version.json | jq -r .sha || true)"
+            if [ "$live" = "${{ github.sha }}" ]; then
+              echo "deploy verified: $live"
+              exit 0
+            fi
+            echo "attempt $i: live=$live want=${{ github.sha }}"
+            sleep 3
+          done
+          echo "deploy UNVERIFIED: production still serves $live"
+          exit 1
