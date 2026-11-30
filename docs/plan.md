@@ -72,7 +72,7 @@ Deploy: push to `main` → checks → `wrangler deploy` → fetch
 3. ✅ Agent-native endpoints: `.md` alternates, link tags, RSS, sitemap,
    `llms.txt`, `robots.txt` (crawler policy intentional; training crawlers
    allowed for now — revisit deliberately)
-4. CI workflow
+4. ✅ CI workflow (checks job; deploy job arrives with step 5 so `main` stays green)
 5. `wrangler.jsonc` + first deploy to a `workers.dev` preview URL
 6. DNS cutover (nameservers Porkbun → Cloudflare) and custom domain
 7. End-to-end verification against https://snowboardjohn.dev
