@@ -8,6 +8,11 @@ import remarkSiteDirectives from './src/lib/remark-site-directives.mjs';
 // Muted, high-contrast syntax palettes in the site's own colors:
 // alpine green for keywords/tags, rust for strings, slate blue for
 // functions and attributes. One theme per appearance mode.
+/**
+ * @param {string} name
+ * @param {{ fg: string, comment: string, green: string, rust: string, slate: string }} c
+ * @returns {import('shiki').ThemeRegistrationRaw}
+ */
 const syntaxTheme = (name, { fg, comment, green, rust, slate }) => ({
   name,
   type: name.endsWith('dark') ? 'dark' : 'light',
