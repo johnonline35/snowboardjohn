@@ -1,15 +1,21 @@
 #!/usr/bin/env python3
-"""Generate a transparent, north-up Whistler–Blackcomb contour SVG from Mapzen DEM."""
-import gzip, io, urllib.request, argparse
+"""Generate a Whistler–Blackcomb wireframe ridgeline SVG from Mapzen DEM.
+
+Real elevation data, drawn as stacked south-facing profiles with painter's-
+algorithm occlusion (each nearer profile is filled with the page background,
+hiding the lines behind it). The standalone file uses light-theme colors;
+the site inlines it and swaps them for CSS variables so dark mode works.
+"""
+import gzip, urllib.request, argparse
 from pathlib import Path
 import numpy as np
-import contourpy
 from scipy.ndimage import gaussian_filter
 
 URL = 'https://elevation-tiles-prod.s3.amazonaws.com/skadi/N50/N50W123.hgt.gz'
-# Tight crop on the Whistler and Blackcomb summits; a wider crop pulls in
-# valley clutter that turns to noise at illustration size.
-WEST, SOUTH, EAST, NORTH = -122.975, 50.04, -122.862, 50.122
+# Band across both mountains: Whistler (2,181 m) west, Blackcomb (2,436 m) east.
+WEST, SOUTH, EAST, NORTH = -122.985, 50.045, -122.84, 50.128
+ROWS, COLS = 34, 170          # profiles (south→north) × points per profile
+STROKE, PAPER = '#526d5b', '#f5f4ef'   # swapped for CSS vars when inlined
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
@@ -26,21 +32,28 @@ def main():
     ix=np.flatnonzero((lon>=WEST)&(lon<=EAST)); iy=np.flatnonzero((lat>=SOUTH)&(lat<=NORTH))
     z=z[np.ix_(iy,ix)]; z[z==-32768]=np.nan
     if not np.isfinite(z).all(): raise ValueError('Unexpected missing elevation data')
-    z=gaussian_filter(z,2.5)  # calm the curves: this is an illustration, not a chart
-    # Equirectangular local projection: correct longitude distance at this latitude.
-    width=640; height=round(width*(NORTH-SOUTH)/((EAST-WEST)*np.cos(np.deg2rad((NORTH+SOUTH)/2))))
-    x=(lon[ix]-WEST)/(EAST-WEST)*width; y=(NORTH-lat[iy])/(NORTH-SOUTH)*height
-    cg=contourpy.contour_generator(x=x,y=y,z=z)
-    out=[f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" role="img" aria-labelledby="title desc">', '<title id="title">Whistler and Blackcomb topography</title>', '<desc id="desc">North-up elevation contours at 100 metre intervals, derived from Mapzen Terrain Tiles. Decorative map, not for navigation.</desc>', '<g fill="none" stroke="#526d5b" stroke-linecap="round" stroke-linejoin="round">']
-    for level in range(700,3000,100):
-        paths=[]
-        for line in cg.lines(level):
-            if len(line)<5: continue
-            # Decimate to display resolution: the illustration renders at a few
-            # hundred px, so DEM-native point density is invisible weight.
-            pts=np.vstack([line[::3], line[-1:]])
-            paths.append('M'+'L'.join(f'{px:.0f},{py:.0f}' for px,py in pts))
-        if paths: out.append(f'<path d="{" ".join(paths)}" stroke-width="{1.6 if level%500==0 else .9}" opacity="{1 if level%500==0 else .72}"/>')
-    out.extend(['</g>','<!-- Source: Mapzen Terrain Tiles / AWS Open Data. https://github.com/tilezen/joerd/blob/master/docs/attribution.md -->','</svg>'])
+    z=gaussian_filter(z,2.0)
+    # Sample the grid; tile rows run north→south, so flip to draw back (north)
+    # rows first and keep the viewer on the south side of the valley.
+    ri=np.linspace(0,z.shape[0]-1,ROWS).round().astype(int)
+    ci=np.linspace(0,z.shape[1]-1,COLS).round().astype(int)
+    g=z[np.ix_(ri,ci)]
+    zn=(g-g.min())/(g.max()-g.min())
+    # Oblique projection: nearer rows sit lower and drift right; height in px.
+    W,H,SPREAD,RELIEF,DRIFT=640,330,168,130,56
+    xs=np.linspace(16,W-16-DRIFT,COLS)
+    parts=[]
+    for r in range(ROWS):
+        t=r/(ROWS-1)                      # 0 = north/back, 1 = south/front
+        x=xs+t*DRIFT; y=26+t*SPREAD+RELIEF-zn[ROWS-1-r]*RELIEF
+        pts=' '.join(f'{px:.0f},{py:.1f}' for px,py in zip(x,y))
+        first,last=f'{x[0]:.0f}',f'{x[-1]:.0f}'
+        parts.append(f'<polygon points="{first},{H} {pts} {last},{H}" fill="{PAPER}" stroke="none"/>')
+        parts.append(f'<polyline points="{pts}" fill="none" stroke="{STROKE}" stroke-width="{1.4 if r==ROWS-1 else 0.85}" opacity="{0.45+0.55*t:.2f}" stroke-linejoin="round" stroke-linecap="round"/>')
+    out=[f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" role="img" aria-labelledby="title desc">',
+         '<title id="title">Whistler and Blackcomb ridgelines</title>',
+         '<desc id="desc">Wireframe elevation profiles across Whistler and Blackcomb mountains, derived from Mapzen Terrain Tiles. Decorative, not for navigation.</desc>',
+         *parts,
+         '<!-- Source: Mapzen Terrain Tiles / AWS Open Data. https://github.com/tilezen/joerd/blob/master/docs/attribution.md -->','</svg>']
     Path(a.output).write_text('\n'.join(out)); print(f'Wrote {a.output}')
 if __name__=='__main__': main()

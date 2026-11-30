@@ -1,18 +1,16 @@
 ---
 import Base from '../layouts/Base.astro';
 import WhistlerMark from '../components/WhistlerMark.astro';
-import { publishedArticles, noteNumbers, readingMinutes, formatDate } from '../lib/writing';
+import { publishedArticles, formatDate } from '../lib/writing';
 
 const posts = await publishedArticles();
-const numbers = await noteNumbers();
-const year = posts[0]?.data.published.getUTCFullYear() ?? new Date().getUTCFullYear();
 ---
 
 <Base
   title="snowboardjohn.dev"
   description="Notes on agent systems, inference infrastructure and software engineering."
 >
-  <div class="grid grid-cols-[1fr_auto] items-center gap-10 pt-10 pb-8">
+  <div class="grid items-center gap-10 pt-12 pb-10 sm:grid-cols-[1fr_minmax(0,19rem)]">
     <div>
       <h1 class="text-[2.1rem] leading-tight font-bold tracking-tight">
         John Childs-Eddy
@@ -22,55 +20,41 @@ const year = posts[0]?.data.published.getUTCFullYear() ?? new Date().getUTCFullY
       >
         Field notes on intelligent systems.
       </p>
-      <p class="annotation mt-3 !tracking-[0.08em] !normal-case">
-        Sydney, Australia — 33.87° S, 151.21° E
+      <p class="mt-3 text-[0.9375rem] text-[var(--c-muted)]">
+        Exploring agent execution, inference infrastructure and software
+        architecture.
       </p>
     </div>
-    <figure class="hidden w-52 sm:block">
-      <div class="border border-[var(--c-border)]">
-        <WhistlerMark />
-      </div>
-      <figcaption class="annotation mt-2 text-right !text-[0.625rem] leading-relaxed">
-        Whistler–Blackcomb, BC<br />Contour interval: 100 m
+    <figure class="hidden sm:block">
+      <WhistlerMark />
+      <figcaption class="annotation mt-1 text-right !text-[0.625rem]">
+        Whistler–Blackcomb, BC
       </figcaption>
     </figure>
   </div>
 
-  <div
-    class="annotation flex items-baseline justify-between border-t border-[var(--c-border)] pt-4"
+  <h2
+    class="border-t border-[var(--c-border)] pt-4 text-[0.9375rem] font-semibold"
   >
-    <span>Systems / Models / Experiments</span>
-    <span>Est. {year}</span>
-  </div>
+    Writing
+  </h2>
 
   <ul class="divide-y divide-[var(--c-border)]">
     {
       posts.map((post) => (
         <li>
-          <a href={`/writing/${post.id}/`} class="group relative block py-8">
-            <div class="grid grid-cols-[3rem_1fr] gap-x-2">
-              <span class="annotation pt-1.5 !tracking-[0.08em]">
-                {numbers.get(post.id)}
-              </span>
-              <div>
-                <h2 class="text-[1.3rem] font-semibold tracking-tight !text-[var(--c-text)] group-hover:underline">
-                  {post.data.title}
-                </h2>
-                <p class="mt-1.5 font-[family-name:var(--font-serif)] text-[1rem] text-[var(--c-muted)]">
-                  {post.data.description}
-                </p>
-                <p class="annotation mt-2">
-                  {post.data.tags[0] ?? 'notes'} · {readingMinutes(post.body)} min ·{' '}
-                  <time datetime={post.data.published.toISOString()}>
-                    {formatDate(post.data.published)}
-                  </time>
-                </p>
-              </div>
-            </div>
-            <span
-              class="absolute top-8 right-0 text-[var(--c-muted)] opacity-60 group-hover:text-[var(--c-accent)] group-hover:opacity-100"
-              aria-hidden="true">↗</span
-            >
+          <a href={`/writing/${post.id}/`} class="group block py-7">
+            <p class="annotation !tracking-[0.08em] !normal-case">
+              <time datetime={post.data.published.toISOString()}>
+                {formatDate(post.data.published)}
+              </time>
+            </p>
+            <h3 class="mt-1.5 text-[1.3rem] font-semibold tracking-tight !text-[var(--c-text)] group-hover:underline">
+              {post.data.title}
+            </h3>
+            <p class="mt-1.5 font-[family-name:var(--font-serif)] text-[1rem] text-[var(--c-muted)]">
+              {post.data.description}
+            </p>
           </a>
         </li>
       ))

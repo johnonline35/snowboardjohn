@@ -39,15 +39,7 @@ const repo = 'https://github.com/johnonline35/snowboardjohn';
       class="flex items-baseline justify-between border-b border-[var(--c-border)] pt-7 pb-4"
     >
       <span class="text-[0.9375rem] text-[var(--c-muted)]">
-        <a href="/" class="font-semibold !text-[var(--c-text)]">snowboardjohn.dev</a>
-        {
-          crumb && (
-            <>
-              <span aria-hidden="true"> / </span>
-              <span>{crumb}</span>
-            </>
-          )
-        }
+        {crumb && <a href="/" class="!text-inherit hover:!text-[var(--c-text)]">← {crumb}</a>}
       </span>
       {
         mdUrl ? (
@@ -93,12 +85,11 @@ const repo = 'https://github.com/johnonline35/snowboardjohn';
           >RSS</a
         > / <a
           href="/llms.txt"
-          class="!text-inherit underline hover:!text-[var(--c-text)]">Markdown index</a
+          class="!text-inherit underline hover:!text-[var(--c-text)]">Markdown</a
         > / <a href={repo} class="!text-inherit underline hover:!text-[var(--c-text)]"
           >Source</a
         >
       </span>
-      <span>Static HTML · No tracking</span>
     </footer>
   </body>
 </html>
