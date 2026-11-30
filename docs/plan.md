@@ -1,0 +1,73 @@
+# Build plan
+
+Governing principle: **boring publishing infrastructure supporting interesting
+computational research.** Initial site implementation capped at one working
+day; the engineering sophistication belongs in the published research.
+
+## Decisions (settled)
+
+| Decision | Choice |
+| --- | --- |
+| Hosting | Cloudflare Workers, static assets (`wrangler.jsonc`, no Docker/nginx) |
+| DNS | snowboardjohn.dev zone on Cloudflare; registrar Porkbun |
+| Content format | Plain Markdown + `remark-directive` — not MDX; the source file is the agent representation |
+| Framework | Astro (fully static), Tailwind v4 CSS-first |
+| Repository | Public, single Astro app, no monorepo |
+| CI | GitHub Actions gates every deploy; Dokploy-style blind autodeploy explicitly rejected |
+| Launch navigation | Writing · About · RSS only |
+
+## Architectural principles
+
+- Reading requires no JavaScript and no server; content is plain files in git.
+- `src/content.config.ts` (zod schema) is the single source of truth for every
+  output: HTML, `.md` alternates, RSS, sitemap, `llms.txt`.
+- The canonical `.md` is served verbatim at `/writing/<slug>.md`, advertised
+  with `<link rel="alternate" type="text/markdown">`.
+- Every `::directive{}` carries a static fallback (description + data link) in
+  the source.
+- Frontmatter includes an optional `research:` group (repository, commit,
+  dataset) rendering a provenance footer — every substantial technical claim
+  should trace back to source code, evidence, or a reproducible implementation.
+- No tracking. Initial page weight under 100 KB compressed, excluding media.
+
+## CI checks (all launch-day)
+
+1. `npm ci` + typecheck + `astro build`
+2. Content conforms to schema; drafts (`status: draft`) excluded from output
+3. Internal links resolve; RSS and sitemap are valid XML
+4. Every published article has a `.md` alternate and an `alternate` link tag
+5. No unexpected client JS on article pages
+6. Initial page weight under 100 KB compressed
+
+Deploy: push to `main` → checks → `wrangler deploy` → fetch
+`/version.json` and compare the git SHA; mismatch fails the run.
+
+## Launch order
+
+1. ✅ Scaffold repo (skills, hooks, AGENTS.md, `.nvmrc`)
+2. Minimal Astro site: typography, Writing · About · RSS, one stub post
+   exercising the schema and one directive
+3. Agent-native endpoints: `.md` alternates, link tags, RSS, sitemap, `llms.txt`
+4. CI workflow
+5. `wrangler.jsonc` + first deploy to a `workers.dev` preview URL
+6. DNS cutover (nameservers Porkbun → Cloudflare) and custom domain
+7. End-to-end verification against https://snowboardjohn.dev
+
+Account steps John does when reached: Cloudflare account + zone, nameserver
+switch at Porkbun, `wrangler login`, `CLOUDFLARE_API_TOKEN` Actions secret.
+
+## Deferred — built only when its trigger arrives
+
+| Deferred | Trigger |
+| --- | --- |
+| Agent execution trace player | A recorded trace worth publishing (strongest candidate for the first reusable component) |
+| DuckDB-Wasm experiment explorer | A substantial experimental dataset |
+| Rust/WASM simulation engine | An article with a real computational problem |
+| WebGPU demos | A GPU workload |
+| Durable Objects / Workers compute | An experiment needing shared state or edge computation |
+| MCP server | Enough published content to justify discovery tooling |
+| Lab section | First interactive experiment |
+| Code section | A collection of independent tools |
+| Monorepo workspaces | A second independent package |
+| Structured JSON metadata endpoints | A consumer that needs them |
+| `/research-review` skill | Written alongside the first real article draft |
