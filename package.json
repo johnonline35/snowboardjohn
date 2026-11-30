@@ -1,0 +1,31 @@
+{
+  "name": "snowboardjohn",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/markdown-remark": "^7.3.10",
+    "@astrojs/rss": "^4.0.19",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.4.13",
+    "hastscript": "^9.0.3",
+    "remark-directive": "^4.0.0",
+    "tailwindcss": "^4.3.5",
+    "unist-util-visit": "^5.2.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@types/node": "^24.19.4",
+    "typescript": "^6.0.3"
+  }
+}

@@ -1,0 +1,33 @@
+---
+interface Props {
+  research: {
+    repository?: string;
+    commit?: string;
+    experiment?: string;
+    dataset?: string;
+  };
+}
+
+const { research } = Astro.props;
+
+const rows = [
+  research.repository && { label: 'Source', href: research.repository, text: research.repository.replace(/^https?:\/\//, '') },
+  research.commit && { label: 'Commit', text: research.commit },
+  research.experiment && { label: 'Experiment', text: research.experiment },
+  research.dataset && { label: 'Dataset', href: research.dataset, text: research.dataset },
+].filter((row): row is { label: string; href?: string; text: string } => Boolean(row));
+---
+
+<footer class="mt-12 rounded-lg border border-[var(--c-border)] p-5 text-[0.875rem]">
+  <h2 class="font-semibold">Research provenance</h2>
+  <dl class="mt-3 space-y-1">
+    {
+      rows.map((row) => (
+        <div class="flex gap-3">
+          <dt class="w-24 shrink-0 text-[var(--c-muted)]">{row.label}</dt>
+          <dd>{row.href ? <a href={row.href}>{row.text}</a> : <code>{row.text}</code>}</dd>
+        </div>
+      ))
+    }
+  </dl>
+</footer>

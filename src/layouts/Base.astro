@@ -1,0 +1,58 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title="snowboardjohn.dev"
+      href={new URL('rss.xml', Astro.site)}
+    />
+    <slot name="head" />
+  </head>
+  <body class="mx-auto max-w-3xl px-6">
+    <header
+      class="flex items-baseline justify-between border-b border-[var(--c-border)] pt-8 pb-6"
+    >
+      <a href="/" class="text-[1.05rem] font-semibold !text-[var(--c-text)]"
+        >snowboardjohn.dev</a
+      >
+      <nav class="text-[0.9375rem] text-[var(--c-muted)]">
+        <a href="/about/" class="!text-inherit hover:!text-[var(--c-text)]">About</a>
+        <span aria-hidden="true"> · </span>
+        <a
+          href="https://github.com/johnonline35/snowboardjohn"
+          class="!text-inherit hover:!text-[var(--c-text)]">GitHub</a
+        >
+        <span aria-hidden="true"> · </span>
+        <a href="/rss.xml" class="!text-inherit hover:!text-[var(--c-text)]">RSS</a>
+      </nav>
+    </header>
+    <main class="pb-4">
+      <slot />
+    </main>
+    <footer
+      class="border-t border-[var(--c-border)] py-8 text-[0.9375rem] text-[var(--c-muted)]"
+    >
+      Static HTML · <a
+        href="https://github.com/johnonline35/snowboardjohn"
+        class="!text-inherit hover:!text-[var(--c-text)]">Open source</a
+      > · No tracking
+    </footer>
+  </body>
+</html>
