@@ -1,0 +1,17 @@
+#!/bin/sh
+# Versioned pre-push hook: run the same gate CI runs, locally, so a red
+# push never leaves the machine. Enable once per clone with:
+#   git config core.hooksPath .githooks
+# Never bypass with --no-verify; fix the failure instead.
+set -e
+
+echo "pre-push: astro check"
+npm run check
+
+echo "pre-push: build"
+npm run build
+
+echo "pre-push: tests"
+npm test
+
+echo "pre-push: gate passed"
