@@ -1,0 +1,13 @@
+---
+// Whistler–Blackcomb elevation contours, generated from real Mapzen DEM data
+// by scripts/generate_whistler.py (attribution comment is inside the SVG).
+// Inlined so the stroke follows the theme accent in light and dark modes;
+// static markup, no runtime JavaScript.
+import topo from '../assets/whistler-topography.svg?raw';
+
+const themed = topo
+  .replace('stroke="#526d5b"', 'stroke="var(--c-accent)"')
+  .replace('<svg ', '<svg class="block w-full" ');
+---
+
+<Fragment set:html={themed} />
