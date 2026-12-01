@@ -55,9 +55,9 @@ function markdownText(source) {
   const body = source.replace(/^---\n[\s\S]*?\n---\n/, '');
   return normalizeTypography(
     body
-      // Mermaid fences render as SVG images in HTML, so their source text is
-      // not expected there — drop the whole block, like an image.
-      .replace(/^```mermaid[^\n]*\n[\s\S]*?\n```[ \t]*$/gm, ' ')
+      // Mermaid and chart fences render as SVG in HTML, so their source text
+      // is not expected there — drop the whole block, like an image.
+      .replace(/^```(?:mermaid|chart)[^\n]*\n[\s\S]*?\n```[ \t]*$/gm, ' ')
       .replace(/^```[^\n]*$/gm, ' ') // code fence markers (content kept)
       .replace(/^:::.*$/gm, ' ') // directive markers (children kept)
       .replace(/!\[[^\]]*\]\([^)]*\)/g, ' ') // images

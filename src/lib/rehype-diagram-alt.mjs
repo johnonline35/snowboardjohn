@@ -31,7 +31,8 @@ export default function rehypeDiagramAlt() {
 
       const mediaIndex = figure.children.findIndex(
         (child) =>
-          child.type === 'element' && (child.tagName === 'picture' || child.tagName === 'img'),
+          child.type === 'element' &&
+          (child.tagName === 'picture' || child.tagName === 'img' || child.tagName === 'svg'),
       );
       if (mediaIndex === -1) return;
 

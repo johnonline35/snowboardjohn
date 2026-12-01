@@ -5,6 +5,7 @@ import tailwindcss from '@tailwindcss/vite';
 import remarkDirective from 'remark-directive';
 import rehypeMermaid from 'rehype-mermaid';
 import remarkSiteDirectives from './src/lib/remark-site-directives.mjs';
+import rehypeCharts from './src/lib/rehype-charts.mjs';
 import rehypeDiagramAlt from './src/lib/rehype-diagram-alt.mjs';
 
 // Muted, high-contrast syntax palettes in the site's own colors:
@@ -94,10 +95,12 @@ export default defineConfig({
   },
   markdown: {
     remarkPlugins: [remarkDirective, remarkSiteDirectives],
-    // Shiki must leave mermaid fences alone so rehype-mermaid can render them.
-    syntaxHighlight: { type: 'shiki', excludeLangs: ['mermaid'] },
+    // Shiki must leave mermaid and chart fences alone so the build-time
+    // renderers can transform them.
+    syntaxHighlight: { type: 'shiki', excludeLangs: ['mermaid', 'chart'] },
     rehypePlugins: [
       [rehypeMermaid, { strategy: 'img-svg', mermaidConfig: mermaidLight, dark: mermaidDark }],
+      rehypeCharts,
       rehypeDiagramAlt,
     ],
     shikiConfig: {

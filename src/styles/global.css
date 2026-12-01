@@ -18,6 +18,9 @@
   --c-accent: #526d5b;
   --c-warm: #c45432;
   --c-note-bg: #edebe2;
+  /* Chart series: warm + slate blue, validated for CVD separation, chroma
+     and contrast on this surface (dataviz six-checks validator). */
+  --c-chart-blue: #3a6ca8;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -29,6 +32,7 @@
     --c-accent: #7fa08c;
     --c-warm: #d8764f;
     --c-note-bg: #222420;
+    --c-chart-blue: #5f8fd0;
   }
 }
 
@@ -229,6 +233,71 @@ a:hover {
   margin-inline: auto;
   max-width: 100%;
   height: auto;
+}
+
+/* Build-time data charts (```chart fences): inline SVG styled by tokens so
+   both themes come from the page palette. Text wears text tokens; only the
+   marks carry series colour. */
+.chart {
+  font-family: var(--font-sans);
+}
+
+.chart .chart-title {
+  font-size: 17px;
+  font-weight: 600;
+  fill: var(--c-text);
+}
+
+.chart .chart-sub {
+  font-size: 12.5px;
+  fill: var(--c-muted);
+}
+
+.chart .chart-label {
+  font-size: 13.5px;
+  font-weight: 600;
+  fill: var(--c-text);
+}
+
+.chart .chart-value {
+  font-size: 14px;
+  font-weight: 600;
+  fill: var(--c-text);
+}
+
+.chart .chart-tick,
+.chart .chart-legend {
+  font-size: 12.5px;
+  fill: var(--c-muted);
+}
+
+.chart .chart-legend {
+  fill: var(--c-text);
+}
+
+.chart .chart-track {
+  fill: var(--c-note-bg);
+}
+
+.chart .chart-bar {
+  fill: var(--c-accent);
+}
+
+.chart .chart-s1 {
+  fill: var(--c-warm);
+}
+
+.chart .chart-s2 {
+  fill: var(--c-chart-blue);
+}
+
+.chart .chart-grid {
+  stroke: var(--c-border);
+  stroke-dasharray: 2 4;
+}
+
+.chart .chart-axis {
+  stroke: var(--c-border);
 }
 
 /* CSS-only diagram lightbox (no client JS): checking the hidden box moves

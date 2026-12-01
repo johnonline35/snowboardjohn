@@ -58,16 +58,16 @@ export default function remarkSiteDirectives() {
       handler(node, file);
     });
 
-    // Every diagram must carry its caption: a mermaid fence is only valid as a
-    // direct child of a :::figure directive.
+    // Every diagram and chart must carry its caption: mermaid and chart
+    // fences are only valid as direct children of a :::figure directive.
     visit(tree, 'code', (node, _index, parent) => {
       if (
-        node.lang === 'mermaid' &&
+        (node.lang === 'mermaid' || node.lang === 'chart') &&
         !(parent?.type === 'containerDirective' && parent.name === 'figure')
       ) {
         throw new Error(
-          `\`\`\`mermaid fence in ${file.path ?? 'unknown file'} must sit ` +
-            `inside :::figure{caption="…"} so the diagram has a caption.`,
+          `\`\`\`${node.lang} fence in ${file.path ?? 'unknown file'} must sit ` +
+            `inside :::figure{caption="…"} so it has a caption.`,
         );
       }
     });
