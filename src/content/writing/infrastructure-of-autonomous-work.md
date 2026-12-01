@@ -52,6 +52,14 @@ LangChain has been exploring this transition through proactive agents that respo
 
 An agent pursuing an objective over six months needs persistent identity, memory, event subscriptions and durable execution. Hundreds of these agents operating across shared systems introduce problems around concurrency, consistency, resource allocation and authority.
 
+Imagine an agent that exists for six months. It has performed thousands of tasks, accumulated knowledge, interacted with hundreds of external resources and delegated work to other agents. Its underlying model may have been replaced several times.
+
+What constitutes the identity of that agent? Where does its state reside? Which parts of its accumulated experience are portable?
+
+If the intelligence powering an agent can be replaced without losing its identity, perhaps the more enduring abstraction is the state, accumulated experience, objectives and authority that persist across those changes.
+
+This raises an interesting architectural question: what infrastructure is necessary to support an autonomous computational actor whose lifetime is substantially longer than that of any individual model powering it?
+
 There's also a resource whose supply isn't increasing: human attention.
 
 I've experienced this while building software with coding agents. Generating implementations is increasingly easy. Independently understanding them, evaluating architectural decisions and establishing correctness still takes considerable effort.
