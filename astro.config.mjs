@@ -56,6 +56,9 @@ const paperDark = syntaxTheme('paper-dark', {
 /** @param {Record<string, string>} variables */
 const mermaidTheme = (variables) => ({
   theme: 'base',
+  // Default label wrapping (200px) squeezes node headings onto two lines;
+  // let labels run to the article measure before wrapping.
+  flowchart: { wrappingWidth: 420 },
   themeVariables: {
     fontFamily: 'ui-sans-serif, system-ui, sans-serif',
     fontSize: '14px',
