@@ -53,6 +53,7 @@ const paperDark = syntaxTheme('paper-dark', {
 // variant per appearance mode, in the site's paper/charcoal palette. The
 // renderer needs a Playwright Chromium, but only when an article actually
 // contains a ```mermaid fence — diagram-free builds never launch a browser.
+/** @param {Record<string, string>} variables */
 const mermaidTheme = (variables) => ({
   theme: 'base',
   themeVariables: {
