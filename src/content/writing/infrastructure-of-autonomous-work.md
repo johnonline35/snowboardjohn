@@ -13,6 +13,8 @@ You can spend months building a system to help a model plan, reason or select to
 
 I've become interested in how engineering problems change as models improve. Which problems disappear? Which become more difficult? What new problems emerge as the amount and nature of work performed by agents changes?
 
+Behind this is a much broader question that I want to explore: how does the architecture of computing change when intelligence becomes abundant?
+
 I've been approaching these questions from three directions: how responsibilities are divided between models and the systems around them, how the nature of autonomous work is changing, and what the companies building agents are actually buying.
 
 ## What the model eats
@@ -45,6 +47,10 @@ Model providers are increasingly incorporating execution mechanisms into their p
 Better models could also change the execution mechanisms we need. A model that reliably completes a task in a single execution path may have little use for a system designed to coordinate multiple competing approaches.
 
 I'm interested in understanding which mechanisms are a consequence of the limitations of today's models and which arise from the characteristics of the work itself.
+
+As intelligence improves, we may need less software to help models make decisions and considerably more infrastructure to carry those decisions out reliably.
+
+But understanding what infrastructure we need first requires understanding how these systems behave. How do different execution architectures affect the efficiency, reliability and scalability of autonomous work? And how do those trade-offs change as models improve?
 
 ## The changing workload
 
@@ -151,11 +157,13 @@ A coding agent and an insurance agent might have little in common from a product
 | Uncertain outcomes | Evaluation and verification |
 | High inference volumes | Caching and inference optimisation |
 
-This gives me a way to compare systems independently of the industries in which they're deployed or the architectural boundaries of their implementations.
+What I find particularly interesting is that two agents performing the same work can generate very different computational workloads depending on how they're implemented.
 
-Two agents may perform very different work but exhibit similar execution characteristics. Conversely, two agents performing the same work may exhibit quite different execution characteristics because of differences in their models, harnesses or execution environments.
+One might repeatedly invoke a model to coordinate tool calls. Another might generate a program to coordinate those same operations. A third might distribute the work across several agents.
 
-The latter is something we can investigate experimentally.
+They may all arrive at the same result, but consume different amounts of inference, accumulate different amounts of state and behave differently when something fails.
+
+These are differences we can measure. Understanding what causes them, and under which conditions they matter, should help us make better decisions about the infrastructure supporting them.
 
 ## Follow the customers
 
@@ -223,35 +231,31 @@ Having looked at what models may absorb, how autonomous workloads are changing a
 
 **Inference.** Decisions made in an agent harness affect the computational behaviour of the inference engine. Context compaction can affect prefix-cache reuse. Parallel agent execution may create opportunities to share computation. Under what conditions do these interactions become significant?
 
-I'll start with deep research agents because they exhibit several useful characteristics for experimentation: growing context, heterogeneous tools, generated code and parallel investigations.
+I'll start by looking closely at how existing agent harnesses work, beginning with Pi before moving on to systems such as LangChain Deep Agents and Cloudflare Agents.
 
-I'm interested in comparing three execution mechanisms:
+I want to understand their implementations well enough to predict how they'll behave under different conditions, then instrument them and test those predictions.
 
-- Direct model-driven tool calling.
-- Dynamically generated code that coordinates tool execution.
-- Delegation to independently executing subagents.
+I'll use controlled workloads to isolate particular mechanisms before moving on to more realistic tasks. Deep research is particularly interesting because it involves growing context, heterogeneous tools, generated code and parallel investigations.
 
-I'll start by studying Pi's source code to understand the execution path of a relatively small agent harness. From there, I'll examine implementations such as LangChain Deep Agents and Cloudflare Agents to understand how they approach different execution and state management problems.
+Among other things, I want to measure how different execution architectures affect task quality, inference consumption, latency, context growth and the ability to recover from failures.
 
-I want to understand under which conditions one execution mechanism offers an advantage over another, and what accounts for that difference.
+Where I find significant differences, I'll investigate what's causing them. Where I find something worth improving, I'll implement an alternative and measure its behaviour against the original.
 
-Generated code might reduce the number of model round trips required to complete a task but introduce additional failure modes. Subagent delegation might reduce elapsed time while increasing total inference consumption. Direct tool calling might prove more reliable as models become better at coordinating complex operations.
+I'm particularly interested in improvements that might be useful under some workload conditions but not others. Understanding when an architectural decision makes sense is at least as interesting to me as understanding how to implement it.
 
-I'll compare task completion and correctness alongside execution time, inference consumption, recovery costs and any human intervention required.
-
-Because agent execution is stochastic, I'll need repeated runs of the same tasks to distinguish differences in execution mechanisms from variation in model behaviour. I'll use initial experiments to understand that variation before determining the sample sizes for subsequent comparisons.
-
-I'd also like to understand how sensitive the results are to changes in the underlying model.
-
-I'll publish the code, experiments and findings here, including the things that don't work.
+I'll publish the code, experimental methodology and findings here, including the things that don't work.
 
 ## Engineering for abundant intelligence
 
-I don't know what the dominant architecture for autonomous computing will look like in five years. But I've found a useful question for deciding which engineering problems to investigate:
+So, what infrastructure becomes necessary when intelligence is abundant, autonomous, concurrent and increasingly inexpensive?
 
-**Does the problem become more or less important as models become more intelligent?**
+My working hypothesis is that we will need increasingly sophisticated systems for executing work durably, coordinating concurrent activity, preserving evolving state, enforcing authority, verifying outcomes and managing computational and human resources.
 
-I'm particularly drawn to the problems that become more interesting as models improve and the work we entrust to them becomes more ambitious.
+Some of these mechanisms will be general-purpose. Others will need to understand the particular domains in which agents operate. Many already exist in conventional distributed systems, while others may require new abstractions.
+
+I'm particularly interested in how the boundaries between these systems evolve. As autonomous workloads grow in complexity and concurrency, which capabilities need to reside inside the agent harness, and which become more valuable when implemented outside it?
+
+I don't think we can answer that question without understanding the behaviour of the systems themselves. Some mechanisms may become unnecessary as models improve. Others may become more important. Some may turn out to be solving the wrong problem altogether.
 
 We've spent much of the last few years working out how to make intelligence available to software. I want to understand what happens to software infrastructure when intelligence becomes one of its largest consumers.
 
