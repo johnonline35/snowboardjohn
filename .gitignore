@@ -1,5 +1,6 @@
 # Local agent tooling — functional on this machine, never published.
-.claude/
+# No trailing slash: .claude is a symlink, and dir-only patterns miss it.
+.claude
 CLAUDE.md
 AGENTS.md
 
