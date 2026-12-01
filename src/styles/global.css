@@ -296,6 +296,24 @@ a:hover {
   stroke-dasharray: 2 4;
 }
 
+/* Matrix cell tints, mixed from tokens so both themes follow the palette.
+   Tone reinforces the cell's label; the label carries the meaning. */
+.chart .chart-cell-good {
+  fill: color-mix(in oklab, var(--c-accent) 14%, var(--c-bg));
+}
+
+.chart .chart-cell-warn {
+  fill: color-mix(in oklab, var(--c-warm) 14%, var(--c-bg));
+}
+
+.chart .chart-cell-bad {
+  fill: color-mix(in oklab, var(--c-warm) 30%, var(--c-bg));
+}
+
+.chart .chart-cell-neutral {
+  fill: var(--c-note-bg);
+}
+
 .chart .chart-axis {
   stroke: var(--c-border);
 }

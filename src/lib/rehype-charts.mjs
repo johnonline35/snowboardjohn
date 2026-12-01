@@ -11,6 +11,10 @@ import { visit } from 'unist-util-visit';
  *          rows: [{ label, value, note? }] }
  *        { type: "columns", title, subtitle, unit, max,
  *          groups: [..], series: [{ name, values: [..] }] (max 2 series) }
+ *        { type: "matrix", title, columns: [c1, c2], rows: [r1, r2],
+ *          cells: [[{ label, note, tone }, ..], ..]
+ *          tone: good | warn | bad | neutral (reinforces the label, never
+ *          replaces it) }
  */
 
 const W = 680;
@@ -159,6 +163,55 @@ function renderColumns(spec) {
   return { children, height: legendY + 12 };
 }
 
+function renderMatrix(spec) {
+  const gutter = 108; // row labels
+  const gap = 10;
+  const cellW = (W - gutter - gap) / 2;
+  const cellH = 112;
+  const headerTop = 24; // chart title
+  const colHeadY = headerTop + 30;
+  const gridTop = colHeadY + 14;
+  const children = [
+    h('text', { x: gutter + cellW + gap / 2, y: headerTop, 'text-anchor': 'middle', className: ['chart-title'] }, [
+      t(spec.title),
+    ]),
+  ];
+
+  spec.columns.forEach((col, ci) => {
+    children.push(
+      h(
+        'text',
+        { x: gutter + ci * (cellW + gap) + cellW / 2, y: colHeadY, 'text-anchor': 'middle', className: ['chart-sub'] },
+        [t(col)],
+      ),
+    );
+  });
+
+  spec.rows.forEach((row, ri) => {
+    const y = gridTop + ri * (cellH + gap);
+    children.push(
+      h('text', { x: gutter - 16, y: y + cellH / 2 + 4, 'text-anchor': 'end', className: ['chart-label'] }, [t(row)]),
+    );
+    spec.cells[ri].forEach((cell, ci) => {
+      const x = gutter + ci * (cellW + gap);
+      children.push(
+        h('g', {}, [
+          h('title', {}, [t(`${spec.rows[ri]} · ${spec.columns[ci]}: ${cell.label} — ${cell.note}`)]),
+          h('rect', { x, y, width: cellW, height: cellH, rx: 4, className: [`chart-cell-${cell.tone ?? 'neutral'}`] }),
+          h('text', { x: x + cellW / 2, y: y + cellH / 2 - 8, 'text-anchor': 'middle', className: ['chart-label'] }, [
+            t(cell.label),
+          ]),
+          h('text', { x: x + cellW / 2, y: y + cellH / 2 + 14, 'text-anchor': 'middle', className: ['chart-sub'] }, [
+            t(cell.note),
+          ]),
+        ]),
+      );
+    });
+  });
+
+  return { children, height: gridTop + 2 * cellH + gap + 4 };
+}
+
 export default function rehypeCharts() {
   return (tree, file) => {
     visit(tree, { type: 'element', tagName: 'pre' }, (node, index, parent) => {
@@ -181,7 +234,13 @@ export default function rehypeCharts() {
       }
 
       const { children, height } =
-        spec.type === 'bars' ? renderBars(spec) : spec.type === 'columns' ? renderColumns(spec) : null ?? {};
+        spec.type === 'bars'
+          ? renderBars(spec)
+          : spec.type === 'columns'
+            ? renderColumns(spec)
+            : spec.type === 'matrix'
+              ? renderMatrix(spec)
+              : {};
       if (!children) {
         throw new Error(`Unknown chart type "${spec.type}" in ${file.path ?? 'unknown file'}.`);
       }

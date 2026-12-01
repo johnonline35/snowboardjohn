@@ -193,10 +193,28 @@ The distinction is worth making carefully. A failed harness criterion is not nec
 
 Nevertheless, their results illustrate the limitations of evaluating execution solely through its outcome.
 
-| | Execution criteria satisfied | Execution criteria not satisfied |
-|---|---|---|
-| Task successful | Desired outcome and behaviour | Successful outcome concealing an execution problem |
-| Task unsuccessful | Failure despite satisfying execution criteria | Failure accompanied by an execution problem |
+:::figure{caption="Task success alone is insufficient to establish execution correctness."}
+
+```chart
+{
+  "type": "matrix",
+  "title": "Execution correctness",
+  "columns": ["Correct", "Incorrect"],
+  "rows": ["Task success", "Task failure"],
+  "cells": [
+    [
+      { "label": "Desired result", "note": "Correct behaviour", "tone": "good" },
+      { "label": "Hidden failure", "note": "Misleading success", "tone": "warn" }
+    ],
+    [
+      { "label": "Task failure", "note": "Correct behaviour", "tone": "neutral" },
+      { "label": "System failure", "note": "Incorrect behaviour", "tone": "bad" }
+    ]
+  ]
+}
+```
+
+:::
 
 A redundant operation during a research task might simply increase cost. A redundant operation against a transactional system could have more serious consequences.
 
