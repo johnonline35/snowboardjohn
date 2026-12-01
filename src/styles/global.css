@@ -231,6 +231,62 @@ a:hover {
   height: auto;
 }
 
+/* CSS-only diagram lightbox (no client JS): checking the hidden box moves
+   the same <picture> into a fixed full-viewport overlay. Click or tap
+   anywhere to close; the box stays keyboard-focusable. */
+.fz-toggle {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.fz-area {
+  display: block;
+  cursor: zoom-in;
+}
+
+.fz-toggle:focus-visible + .fz-area {
+  outline: 2px solid var(--c-accent);
+  outline-offset: 4px;
+}
+
+.fz-toggle:checked + .fz-area {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4vh 4vw 12vh;
+  background: var(--c-bg);
+  cursor: zoom-out;
+}
+
+.fz-toggle:checked + .fz-area picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.fz-toggle:checked + .fz-area :is(img, svg) {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: contain;
+}
+
+.fz-toggle:checked ~ figcaption {
+  position: fixed;
+  left: 50%;
+  bottom: 3vh;
+  transform: translateX(-50%);
+  z-index: 51;
+  margin: 0;
+  max-width: min(60rem, 86vw);
+  text-align: center;
+}
+
 /* ::note directive — a flush, rule-marked aside, not a card. */
 .prose .note {
   background: var(--c-note-bg);
