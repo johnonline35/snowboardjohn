@@ -169,7 +169,7 @@ A few examples illustrate the distinctions above.
 
 **Rogo and E2B.** Rogo builds AI products for financial institutions and appears among [E2B's customers](https://e2b.dev/customers). The same isolated execution infrastructure that supports coding agents can support financial analysis.
 
-**DeltaDB and Cloudflare.** DeltaDB uses Cloudflare Durable Objects as part of its distributed architecture. Here, a company building specialised infrastructure for software development consumes more general-purpose distributed computing primitives.
+**DeltaDB and Cloudflare.** DeltaDB synchronises each thread to its own Cloudflare Durable Object. Here, a company building specialised infrastructure for software development consumes more general-purpose distributed computing primitives.
 
 **LangChain and enterprise operations.** [LangChain's customers](https://www.langchain.com/customers) span financial research, customer support, enterprise automation and software development. These teams share requirements around observing agent behaviour, diagnosing failures and evaluating changes despite building very different applications.
 
@@ -195,7 +195,9 @@ There's also a third computational workload I've been looking at: improving depl
 
 LangChain has been exploring this through a process it calls *dreaming*. Background jobs examine execution trajectories, human feedback and outcomes to identify information that might improve future agent behaviour.
 
-A personal email agent, for example, can learn from corrections made to its drafts. But a correction might reflect a permanent preference or something specific to a single conversation. Distinguishing between the two requires additional computation.
+A personal email agent, for example, can learn from corrections made to its drafts. But a correction might reflect a permanent preference or something specific to a single conversation. The agent needs to infer which interpretation is more likely from incomplete evidence.
+
+It may also need to reconsider previously learned preferences as new evidence accumulates.
 
 Maintaining the agent's memory becomes a workload in its own right.
 
@@ -229,11 +231,17 @@ I'm interested in comparing three execution mechanisms:
 - Dynamically generated code that coordinates tool execution.
 - Delegation to independently executing subagents.
 
-I'll study the source code of existing systems, including LangChain Deep Agents and Cloudflare Agents, reconstruct their execution paths and establish reproducible baselines.
+I'll start by studying Pi's source code to understand the execution path of a relatively small agent harness. From there, I'll examine implementations such as LangChain Deep Agents and Cloudflare Agents to understand how they approach different execution and state management problems.
 
-Then I'll instrument their execution to understand where time is spent, how context grows, how much inference is consumed and how the systems behave when operations fail.
+I want to understand under which conditions one execution mechanism offers an advantage over another, and what accounts for that difference.
 
-I also want to understand how sensitive the results are to the underlying model. An execution strategy that performs well with one model may offer little advantage with another.
+Generated code might reduce the number of model round trips required to complete a task but introduce additional failure modes. Subagent delegation might reduce elapsed time while increasing total inference consumption. Direct tool calling might prove more reliable as models become better at coordinating complex operations.
+
+I'll compare task completion and correctness alongside execution time, inference consumption, recovery costs and any human intervention required.
+
+Because agent execution is stochastic, I'll need repeated runs of the same tasks to distinguish differences in execution mechanisms from variation in model behaviour. I'll use initial experiments to understand that variation before determining the sample sizes for subsequent comparisons.
+
+I'd also like to understand how sensitive the results are to changes in the underlying model.
 
 I'll publish the code, experiments and findings here, including the things that don't work.
 
