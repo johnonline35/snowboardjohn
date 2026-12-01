@@ -3,7 +3,7 @@ title: The Infrastructure of Autonomous Work
 description: "What infrastructure becomes necessary when intelligence is abundant, autonomous, concurrent and increasingly inexpensive?"
 published: 2026-12-01
 status: published
-kind: essay
+kind: thesis
 tags: [infrastructure, agents]
 ---
 

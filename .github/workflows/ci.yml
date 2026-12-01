@@ -18,6 +18,11 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
+      - name: Install Chromium for Mermaid rendering (only when diagrams exist)
+        run: |
+          if grep -rq '^```mermaid' src/content; then
+            npx playwright install --with-deps chromium
+          fi
       - run: npm run check
       - run: npm run build
         env:
@@ -36,6 +41,11 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
+      - name: Install Chromium for Mermaid rendering (only when diagrams exist)
+        run: |
+          if grep -rq '^```mermaid' src/content; then
+            npx playwright install --with-deps chromium
+          fi
       - run: npm run build
         env:
           GIT_SHA: ${{ github.sha }}

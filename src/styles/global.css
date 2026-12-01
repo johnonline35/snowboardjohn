@@ -215,6 +215,12 @@ a:hover {
   margin-top: 0.6em;
 }
 
+/* ::figure directive — captioned block; diagrams scale down on small screens. */
+.prose .figure :is(img, svg) {
+  max-width: 100%;
+  height: auto;
+}
+
 /* ::note directive — a flush, rule-marked aside, not a card. */
 .prose .note {
   background: var(--c-note-bg);

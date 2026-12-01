@@ -3,7 +3,9 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 import remarkDirective from 'remark-directive';
+import rehypeMermaid from 'rehype-mermaid';
 import remarkSiteDirectives from './src/lib/remark-site-directives.mjs';
+import rehypeDiagramAlt from './src/lib/rehype-diagram-alt.mjs';
 
 // Muted, high-contrast syntax palettes in the site's own colors:
 // alpine green for keywords/tags, rust for strings, slate blue for
@@ -47,6 +49,39 @@ const paperDark = syntaxTheme('paper-dark', {
   slate: '#8ba3b6',
 });
 
+// Mermaid diagrams render to static SVG at build time (no client JS), one
+// variant per appearance mode, in the site's paper/charcoal palette. The
+// renderer needs a Playwright Chromium, but only when an article actually
+// contains a ```mermaid fence — diagram-free builds never launch a browser.
+const mermaidTheme = (variables) => ({
+  theme: 'base',
+  themeVariables: {
+    fontFamily: 'ui-sans-serif, system-ui, sans-serif',
+    fontSize: '14px',
+    ...variables,
+  },
+});
+
+const mermaidLight = mermaidTheme({
+  background: '#f5f4ef',
+  primaryColor: '#e9e7dc',
+  primaryTextColor: '#252822',
+  primaryBorderColor: '#8b8a81',
+  lineColor: '#5a5c55',
+  secondaryColor: '#dfe5df',
+  tertiaryColor: '#f0eee6',
+});
+
+const mermaidDark = mermaidTheme({
+  background: '#252822',
+  primaryColor: '#32352e',
+  primaryTextColor: '#d6d4ca',
+  primaryBorderColor: '#84847b',
+  lineColor: '#9a9890',
+  secondaryColor: '#38413b',
+  tertiaryColor: '#2c2f29',
+});
+
 export default defineConfig({
   site: 'https://snowboardjohn.dev',
   integrations: [sitemap()],
@@ -55,6 +90,12 @@ export default defineConfig({
   },
   markdown: {
     remarkPlugins: [remarkDirective, remarkSiteDirectives],
+    // Shiki must leave mermaid fences alone so rehype-mermaid can render them.
+    syntaxHighlight: { type: 'shiki', excludeLangs: ['mermaid'] },
+    rehypePlugins: [
+      [rehypeMermaid, { strategy: 'img-svg', mermaidConfig: mermaidLight, dark: mermaidDark }],
+      rehypeDiagramAlt,
+    ],
     shikiConfig: {
       themes: { light: paperLight, dark: paperDark },
     },

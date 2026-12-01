@@ -44,6 +44,8 @@ day; the engineering sophistication belongs in the published research.
 | zod | — (none) | Astro 7 bundles zod ^4.6.7; content schemas import `z` from `astro:content` — adding our own copy would create a second source |
 | typescript | ^6.0.3 | Latest 6.x. TS 7 (native compiler, 7.0.2) deliberately avoided — jce-site hit problems with it; revisit later |
 | wrangler | ^4.169.1 | Dev dependency; CI deploys via `npx wrangler deploy` so the version is lockfile-pinned, not a marketplace action |
+| rehype-mermaid | ^3.0.0 | Build-time Mermaid → static SVG (researched 2026-12-01); needs `syntaxHighlight.excludeLangs: ['mermaid']` so Shiki leaves the fence alone |
+| playwright | ^1.65.1 | rehype-mermaid peer; Chromium launched only when a mermaid fence exists in content |
 | actions/checkout | v7 | |
 | actions/setup-node | v7 | |
 

@@ -3,6 +3,7 @@ title: Publishing Markdown for humans and agents
 description: Notes on the publishing pipeline behind this site.
 published: 2026-11-30
 status: published
+kind: meta
 listed: false
 tags: [meta, agents]
 research:

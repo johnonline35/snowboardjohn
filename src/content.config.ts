@@ -11,10 +11,10 @@ const writing = defineCollection({
     published: z.coerce.date(),
     updated: z.coerce.date().optional(),
     status: z.enum(['draft', 'published']).default('draft'),
-    // Honest classification: an engineering note documents an implementation;
-    // a research note reports an experiment or finding; an essay argues a
-    // position without empirical results.
-    kind: z.enum(['engineering', 'research', 'essay']).default('engineering'),
+    // Research classification, required on every article (meanings documented
+    // in AGENTS.md): meta, thesis, survey, investigation, experiment,
+    // engineering.
+    kind: z.enum(['meta', 'thesis', 'survey', 'investigation', 'experiment', 'engineering']),
     // Unlisted articles stay published (URL, .md, RSS, llms.txt) but are
     // left out of the homepage Writing list — e.g. the site colophon.
     listed: z.boolean().default(true),
