@@ -169,7 +169,7 @@ A few examples illustrate the distinctions above.
 
 **Rogo and E2B.** Rogo builds AI products for financial institutions and appears among [E2B's customers](https://e2b.dev/customers). The same isolated execution infrastructure that supports coding agents can support financial analysis.
 
-**DeltaDB and Cloudflare.** DeltaDB synchronises each thread to its own Cloudflare Durable Object. Here, a company building specialised infrastructure for software development consumes more general-purpose distributed computing primitives.
+**DeltaDB and Cloudflare.** [DeltaDB synchronises each thread](https://delta.dev/blog/fine-grained-version-control-for-agents) to its own Cloudflare Durable Object. Here, a company building specialised infrastructure for software development consumes more general-purpose distributed computing primitives.
 
 **LangChain and enterprise operations.** [LangChain's customers](https://www.langchain.com/customers) span financial research, customer support, enterprise automation and software development. These teams share requirements around observing agent behaviour, diagnosing failures and evaluating changes despite building very different applications.
 
