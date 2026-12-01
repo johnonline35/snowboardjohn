@@ -12,9 +12,9 @@ const writing = defineCollection({
     updated: z.coerce.date().optional(),
     status: z.enum(['draft', 'published']).default('draft'),
     // Research classification, required on every article (meanings documented
-    // in AGENTS.md): meta, thesis, survey, investigation, experiment,
+    // in AGENTS.md): meta, perspective, survey, investigation, experiment,
     // engineering.
-    kind: z.enum(['meta', 'thesis', 'survey', 'investigation', 'experiment', 'engineering']),
+    kind: z.enum(['meta', 'perspective', 'survey', 'investigation', 'experiment', 'engineering']),
     // Unlisted articles stay published (URL, .md, RSS, llms.txt) but are
     // left out of the homepage Writing list — e.g. the site colophon.
     listed: z.boolean().default(true),

@@ -3,7 +3,7 @@ title: The Infrastructure of Autonomous Work
 description: "How do computational workloads and the systems that execute them change as intelligence becomes more capable, autonomous, concurrent and increasingly inexpensive?"
 published: 2026-12-01
 status: published
-kind: thesis
+kind: perspective
 tags: [infrastructure, agents]
 ---
 
