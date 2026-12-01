@@ -285,9 +285,9 @@ I want to understand how existing systems implement these mechanisms, reproduce 
 
 How much inference does each approach require? Where is time spent? How does context grow? What happens to information as it moves between execution environments? How do the approaches behave when tools fail? What changes when the underlying model changes?
 
-I'm not going to start by trying to invent a better execution architecture. There is already a substantial amount of interesting engineering happening in projects such as LangChain Deep Agents, Cloudflare Agents and existing research systems.
+There is already a substantial amount of interesting engineering happening in projects such as LangChain Deep Agents, Cloudflare Agents and existing research systems.
 
-I'd rather understand those systems properly, establish reproducible baselines and allow the observations to determine what is worth building.
+My plan is to understand those systems properly, establish reproducible baselines and allow the observations to determine what is worth building.
 
 From there, I want to investigate durable execution, state management, concurrency and the relationship between execution behaviour and inference efficiency.
 
