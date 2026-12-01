@@ -611,4 +611,4 @@ Ultimately, I want to understand what infrastructure autonomous work requires. T
 
 To understand the consequences of the decisions made in an agent harness, I also need to understand what happens on the other side of the inference request.
 
-That's what I want to investigate next.
+That's what I'm going to investigate next.
