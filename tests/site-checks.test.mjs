@@ -186,7 +186,11 @@ test('internal links resolve', () => {
 test('every page is within the compressed weight budget', () => {
   for (const file of htmlFiles) {
     const html = readFileSync(file, 'utf-8');
-    let bytes = gzipSync(html).length;
+    // The budget excludes media (AGENTS.md). Rendered diagrams are images
+    // that happen to travel inline as data URIs — collapse their payloads
+    // before weighing, as an <img src> URL would not count either.
+    const withoutMedia = html.replace(/data:image\/[^"']*/g, 'data:image/_');
+    let bytes = gzipSync(withoutMedia).length;
     for (const [, href] of html.matchAll(/<link[^>]+rel="stylesheet"[^>]+href="(\/[^"]+)"/g)) {
       bytes += gzipSync(readFileSync(join(DIST, href))).length;
     }
