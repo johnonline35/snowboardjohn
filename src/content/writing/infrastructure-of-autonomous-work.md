@@ -267,8 +267,6 @@ Similar questions emerge around parallel agents, shared context, scheduling and 
 
 If multiple agents begin with substantial amounts of identical context, can their execution be coordinated to improve prefix-cache reuse? Can an inference scheduler use information about an agent's execution dependencies to make better scheduling decisions? Can expensive context operations be performed while an agent is waiting for an external tool?
 
-I'm interested in measuring these interactions rather than assuming that any particular optimisation will work.
-
 As models become more capable, some of the algorithms used to make execution decisions may themselves become learned behaviour. The information required to make good decisions, however, still needs to be exposed across the relevant layers of the system.
 
 ## Where I'm going to start
@@ -287,7 +285,7 @@ I want to understand how existing systems implement these mechanisms, reproduce 
 
 How much inference does each approach require? Where is time spent? How does context grow? What happens to information as it moves between execution environments? How do the approaches behave when tools fail? What changes when the underlying model changes?
 
-I don't want to begin by assuming that I need to invent a better execution architecture. There is already a substantial amount of interesting engineering happening in projects such as LangChain Deep Agents, Cloudflare Agents and existing research systems.
+I'm not going to start by trying to invent a better execution architecture. There is already a substantial amount of interesting engineering happening in projects such as LangChain Deep Agents, Cloudflare Agents and existing research systems.
 
 I'd rather understand those systems properly, establish reproducible baselines and allow the observations to determine what is worth building.
 
