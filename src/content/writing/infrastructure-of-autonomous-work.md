@@ -1,6 +1,6 @@
 ---
 title: The Infrastructure of Autonomous Work
-description: "What infrastructure becomes necessary when intelligence is abundant, autonomous, concurrent and increasingly inexpensive?"
+description: "How do computational workloads and the systems that execute them change as intelligence becomes more capable, autonomous, concurrent and increasingly inexpensive?"
 published: 2026-12-01
 status: published
 kind: thesis
@@ -11,11 +11,9 @@ One of the difficulties with engineering software around AI models is that the p
 
 You can spend months building a system to help a model plan, reason or select tools, only for a new model to arrive that does those things perfectly well on its own.
 
-I've become interested in the opposite kind of problem: engineering problems that become more important as models improve.
+I've become interested in how engineering problems change as models improve. Which problems disappear? Which become more difficult? What new problems emerge as the amount and nature of work performed by agents changes?
 
-To understand where those problems might emerge, I've been looking at three things: which responsibilities remain outside the model as intelligence improves, how the nature of autonomous work is changing, and what the companies building agents are actually buying.
-
-Together, these offer some clues about the infrastructure we might need.
+I've been approaching these questions from three directions: how responsibilities are divided between models and the systems around them, how the nature of autonomous work is changing, and what the companies building agents are actually buying.
 
 ## What the model eats
 
@@ -27,7 +25,7 @@ Consider a deep research agent. We could build a sophisticated routing system th
 
 But I suspect increasingly capable models will learn to make many of these decisions themselves.
 
-Once a model decides to execute a program, however, something needs to provision an execution environment, isolate it from other workloads, manage its resources and handle failures. If it decides to spawn a hundred subagents, something needs to schedule them and coordinate their execution.
+Once a model decides to execute a program, however, something needs to provide an execution environment, isolate it from other workloads, manage its resources and handle failures. If it decides to spawn a hundred subagents, something needs to schedule them and coordinate their execution.
 
 I've found it useful to separate decisions from execution mechanisms.
 
@@ -42,7 +40,11 @@ I've found it useful to separate decisions from execution mechanisms.
 
 The model may eventually make every decision on the left. The mechanisms on the right still need to exist somewhere, whether they're provided by a frontier lab, an infrastructure company or the application itself.
 
-This gives us a starting point for answering the original question. As intelligence improves, we may need less software to help models make decisions and considerably more infrastructure to carry those decisions out reliably.
+Model providers are increasingly incorporating execution mechanisms into their platforms. Sandboxing, context management and session persistence can all be exposed through the same API that provides access to the model. An application that previously implemented these mechanisms itself may eventually delegate much of that responsibility to its model provider.
+
+Better models could also change the execution mechanisms we need. A model that reliably completes a task in a single execution path may have little use for a system designed to coordinate multiple competing approaches.
+
+I'm interested in understanding which mechanisms are a consequence of the limitations of today's models and which arise from the characteristics of the work itself.
 
 ## The changing workload
 
@@ -62,7 +64,7 @@ Now imagine an agent that exists for six months. It has performed thousands of t
 
 What constitutes the identity of that agent? Where does its state reside? Which parts of its accumulated experience are portable?
 
-If agents become persistent actors whose lifetimes extend beyond those of the models powering them, we will need infrastructure capable of preserving their identity, objectives, knowledge and execution state independently of any particular model.
+An agent whose lifetime extends beyond that of any individual model presents an interesting state management problem. Its identity, objectives, knowledge and execution progress may need to persist through changes to the model and the software responsible for executing its work.
 
 Hundreds of these agents operating across shared systems would also introduce problems around concurrency, consistency, resource allocation and authority.
 
@@ -72,13 +74,13 @@ I've experienced a version of this while building software with coding agents. G
 
 Imagine twenty agents independently pursuing objectives you've given them. Each occasionally needs something clarified, reviewed or approved. Individually, every interruption might be reasonable. Collectively, they could consume your entire working day.
 
-Infrastructure for autonomous work may therefore need to manage the allocation of human attention alongside computational resources.
+How we schedule and coordinate autonomous work may therefore be constrained as much by the availability of human attention as by computational resources.
 
-We're beginning to see the requirements of a different kind of computational workload: persistent, concurrent processes that discover their own work, maintain state over time and occasionally require human involvement.
+These are quite different workload characteristics from those of the agents I've mostly worked with: persistent processes that discover their own work, operate concurrently, maintain state over time and occasionally require human involvement.
+
+I'm curious how existing systems behave under these conditions.
 
 ## Not all agents do the same work
-
-These requirements help explain why we need infrastructure for autonomous agents in general. But they don't explain why so many different kinds of infrastructure companies are emerging.
 
 When I first started looking at the landscape, I made the mistake of treating agents as a relatively uniform category.
 
@@ -93,9 +95,9 @@ A coding agent, a research agent and a personal assistant all involve a model in
 | Legal work | Documents and matters | Evidence and professional judgement |
 | Scientific discovery | Hypotheses and experiments | Reproducibility |
 
-These differences help explain why some infrastructure companies are specialising in particular types of work. When agents operate on different kinds of state, the mechanisms required to preserve, coordinate and verify their work can also differ.
+These differences become particularly interesting when we look at how systems represent and manage the state of an agent's work.
 
-Software engineering provides an interesting example.
+Software engineering provides an example.
 
 [Entire](https://entire.io/) extends Git workflows to preserve the history of agent activity associated with changes to source code. This allows future engineers and agents to investigate how particular changes came about.
 
@@ -109,17 +111,17 @@ Perhaps it would preserve the relationships between sources, evidence, claims an
 
 The underlying problem of provenance exists in both domains. The systems implementing it may need to understand very different objects.
 
-This suggests that some infrastructure for autonomous work will be domain-specific, even when the fundamental engineering problems are shared across domains.
+I find this distinction interesting. How much of the machinery for preserving the history of autonomous work can be generalised across domains, and how much depends on understanding the work itself?
 
 ## Understanding infrastructure demand
 
-Other infrastructure requirements emerge from capabilities that agents use across many different kinds of work.
+Other mechanisms support capabilities that agents use across many different kinds of work.
 
 A financial research agent might generate Python to analyse financial statements. A legal agent might write a program to compare documents. A scientific agent might execute a simulation.
 
 Software engineering is a workload. Code execution is a capability.
 
-This explains why Entire and [Daytona](https://www.daytona.io/) address different markets. Entire's abstractions are closely tied to software development, while Daytona provides computational environments that agents across many domains can consume.
+This helps explain why Entire and [Daytona](https://www.daytona.io/) address different markets. Entire's abstractions are closely tied to software development, while Daytona provides computational environments that agents across many domains can consume.
 
 The same applies to research. Deep research can be a standalone product, but it's also a capability within sales, financial analysis, legal work and personal assistance.
 
@@ -134,11 +136,11 @@ I've started organising the landscape around four concepts:
 | Execution characteristics | What computational demands does this create? | Dynamic execution of potentially untrusted code |
 | Infrastructure | What mechanisms support those demands? | Isolated computational environments |
 
-The third is particularly useful for understanding why infrastructure markets emerge.
+The third is particularly useful when comparing agent systems.
 
-A coding agent and an insurance agent might have little in common from a product perspective. But if both perform long-running operations that need to survive failures without repeating completed work, they share an infrastructure problem: durable execution.
+A coding agent and an insurance agent might have little in common from a product perspective. But if both perform long-running operations that need to survive failures without repeating completed work, they share an engineering problem: durable execution.
 
-| Execution characteristic | Infrastructure demand |
+| Execution characteristic | Supporting mechanisms |
 |---|---|
 | Long-running tasks | Durable execution and recovery |
 | High concurrency | Scheduling and coordination |
@@ -149,27 +151,33 @@ A coding agent and an insurance agent might have little in common from a product
 | Uncertain outcomes | Evaluation and verification |
 | High inference volumes | Caching and inference optimisation |
 
-This gives us a more specific way to approach the original question. We can examine the computational characteristics of autonomous work and identify the infrastructure requirements they create, independently of the industries in which agents are deployed.
+This gives me a way to compare systems independently of the industries in which they're deployed or the architectural boundaries of their implementations.
+
+Two agents may perform very different work but exhibit similar execution characteristics. Conversely, two agents performing the same work may exhibit quite different execution characteristics because of differences in their models, harnesses or execution environments.
+
+The latter is something we can investigate experimentally.
 
 ## Follow the customers
 
-If this way of thinking about infrastructure is useful, we should be able to see it reflected in what companies actually buy.
-
 I spent much of my career working in enterprise infrastructure businesses before becoming a software engineer. One thing I learned is that you can often understand a technology market better by examining what customers buy than by examining how vendors position themselves.
 
-A few customer relationships illustrate the distinction.
+I've been looking at customer relationships to understand which computational problems companies building agents are encountering in practice.
 
-**Replit and Restate.** [Replit uses Restate](https://restate.dev/use-cases/replit) to orchestrate coding agents. Long sequences of model calls, tool invocations and filesystem operations need to survive failures. Durable execution is an existing distributed systems problem finding a new source of demand.
+A few examples illustrate the distinctions above.
 
-**Rogo and E2B.** Rogo builds AI products for financial institutions and appears among [E2B's customers](https://e2b.dev/customers). The same isolated execution infrastructure that supports coding agents can support financial analysis. The market for programmable execution environments extends beyond software development.
+**Replit and Restate.** [Replit uses Restate](https://restate.dev/use-cases/replit) to orchestrate coding agents. Long sequences of model calls, tool invocations and filesystem operations need to survive failures. Durable execution is an existing distributed systems problem occurring in a new kind of workload.
 
-**DeltaDB and Cloudflare.** DeltaDB uses Cloudflare Durable Objects as part of its distributed architecture. Here, a company building specialised infrastructure for software development consumes more general-purpose distributed computing primitives. Infrastructure companies are becoming each other's customers.
+**Rogo and E2B.** Rogo builds AI products for financial institutions and appears among [E2B's customers](https://e2b.dev/customers). The same isolated execution infrastructure that supports coding agents can support financial analysis.
+
+**DeltaDB and Cloudflare.** DeltaDB uses Cloudflare Durable Objects as part of its distributed architecture. Here, a company building specialised infrastructure for software development consumes more general-purpose distributed computing primitives.
 
 **LangChain and enterprise operations.** [LangChain's customers](https://www.langchain.com/customers) span financial research, customer support, enterprise automation and software development. These teams share requirements around observing agent behaviour, diagnosing failures and evaluating changes despite building very different applications.
 
-These customer stories don't tell us how revenue is distributed across markets, but they provide evidence that computational requirements cross conventional industry boundaries.
+These customer stories provide examples of how computational requirements cross conventional industry boundaries.
 
-A company's infrastructure requirements can have more in common with those of a company in an entirely different industry than with those of another company in its own.
+They also reflect architectural decisions made under current conditions. A company buying an execution environment today may eventually consume one directly from its model provider. Another may bring more of its execution infrastructure in-house as its workload grows.
+
+What interests me about these relationships is what they reveal about the work being performed and the engineering problems companies are encountering today.
 
 ## Producing, applying and improving intelligence
 
@@ -179,11 +187,11 @@ Consider a production coding agent asked to fix a bug. It receives an objective,
 
 A reinforcement learning rollout intended to improve a model's coding abilities can follow a remarkably similar pattern. The model interacts with an environment and produces an outcome that is evaluated through a reward mechanism.
 
-Both require execution environments, inference, tools, isolation and verification. Both can benefit from executing multiple trajectories concurrently.
+Both can require execution environments, inference, tools, isolation and verification. Both can benefit from executing multiple trajectories concurrently.
 
 This helps explain why Daytona, E2B and [Modal](https://modal.com/) serve organisations involved in model training alongside companies deploying production agents.
 
-There's also a third computational workload emerging: improving deployed agents through their accumulated experience, without necessarily retraining the underlying model.
+There's also a third computational workload I've been looking at: improving deployed agents through their accumulated experience, without necessarily retraining the underlying model.
 
 LangChain has been exploring this through a process it calls *dreaming*. Background jobs examine execution trajectories, human feedback and outcomes to identify information that might improve future agent behaviour.
 
@@ -199,7 +207,9 @@ We have three related activities:
 
 Many infrastructure primitives are shared across all three.
 
-This expands the answer to our original question. Infrastructure demand is being shaped by the computational requirements of making intelligence more capable, putting it to work and maintaining the systems that accumulate experience from that work.
+I'm interested in how similar these workloads actually are from a computational perspective. A reinforcement learning rollout and a production agent execution may use similar primitives but have quite different requirements around latency, resource allocation, recovery and verification.
+
+Understanding those differences might also help explain which engineering techniques developed for one kind of workload are applicable to another.
 
 ## What I'm going to investigate
 
@@ -207,13 +217,13 @@ Having looked at what models may absorb, how autonomous workloads are changing a
 
 **Execution.** How do different mechanisms for tool calling, generated code and subagent delegation behave under different workload conditions?
 
-**State.** Semantic memory, execution progress, workspace state, provenance and inference caches have very different lifecycles and consistency requirements. I want to understand how these forms of state interact as agents become persistent and concurrent.
+**State.** Semantic memory, execution progress, workspace state, provenance and inference caches have very different lifecycles and consistency requirements. How do these forms of state interact as agents become persistent and concurrent?
 
-**Inference.** Decisions made in an agent harness affect the computational efficiency of the inference engine. Context compaction can affect prefix-cache reuse. Parallel agent execution can create opportunities to share computation. I want to understand what can be gained by exposing more information across this boundary.
+**Inference.** Decisions made in an agent harness affect the computational behaviour of the inference engine. Context compaction can affect prefix-cache reuse. Parallel agent execution may create opportunities to share computation. Under what conditions do these interactions become significant?
 
 I'll start with deep research agents because they exhibit several useful characteristics for experimentation: growing context, heterogeneous tools, generated code and parallel investigations.
 
-My first project will compare three execution mechanisms:
+I'm interested in comparing three execution mechanisms:
 
 - Direct model-driven tool calling.
 - Dynamically generated code that coordinates tool execution.
@@ -221,28 +231,24 @@ My first project will compare three execution mechanisms:
 
 I'll study the source code of existing systems, including LangChain Deep Agents and Cloudflare Agents, reconstruct their execution paths and establish reproducible baselines.
 
-Then I'll instrument them to understand where time is spent, how context grows, how much inference is consumed and how the systems behave when operations fail.
+Then I'll instrument their execution to understand where time is spent, how context grows, how much inference is consumed and how the systems behave when operations fail.
 
-I'm starting with measurement rather than a proposed optimisation. I want the observations to determine which problems are worth solving, and eventually to understand which findings generalise beyond deep research.
+I also want to understand how sensitive the results are to the underlying model. An execution strategy that performs well with one model may offer little advantage with another.
 
 I'll publish the code, experiments and findings here, including the things that don't work.
 
 ## Engineering for abundant intelligence
 
-So, what infrastructure becomes necessary when intelligence is abundant, autonomous, concurrent and increasingly inexpensive?
+I don't know what the dominant architecture for autonomous computing will look like in five years, or how responsibilities will be divided between models, their surrounding platforms and applications.
 
-My working hypothesis is that we will need increasingly sophisticated systems for executing work durably, coordinating concurrent activity, preserving evolving state, enforcing authority, verifying outcomes and managing computational and human resources.
-
-Some of these mechanisms will be general-purpose. Others will need to understand the particular domains in which agents operate. Many already exist in conventional distributed systems, while others may require new abstractions.
-
-I want to understand which is which.
-
-I don't know what the dominant architecture for autonomous computing will look like in five years. But I've found a useful question for deciding which engineering problems to investigate:
+But I've found a useful question for deciding which engineering problems to investigate:
 
 **Does the problem become more or less important as models become more intelligent?**
 
-I'm drawn to the problems where increasing intelligence increases the demand for better engineering.
+The answer may depend on the workload, the model, the scale at which the system operates and the mechanisms available to it.
 
-We've spent much of the last few years working out how to make intelligence available to software. I want to understand what happens to software infrastructure when intelligence becomes one of its largest consumers.
+Some of the problems I'm interested in today may disappear before I've finished investigating them. Others may turn out to be familiar distributed systems problems with slightly different workload characteristics.
 
-That's what I'm going to investigate here.
+We've spent much of the last few years working out how to make intelligence available to software. I'm curious about what happens to the software itself as we put more of that intelligence to work.
+
+That's what I want to explore here.
