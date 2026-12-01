@@ -620,36 +620,36 @@ Some provide complete agent applications. Some provide primitives for constructi
 
 | Project | Area of interest |
 | --- | --- |
-| Claude Agent SDK | Context engineering, delegation and long-running execution |
-| OpenCode | Model-independent coding-agent execution |
-| Gemini CLI | Extensible terminal-based agents |
-| Qwen Code | Coding agents within open-model ecosystems |
-| Mistral Vibe | Model-oriented coding agents |
-| Goose | Extensible local agents and tool integration |
-| Cline | Human approval and IDE integration |
-| Aider | Repository representation and code editing |
-| mini-SWE-agent | Minimal coding-agent experiments |
-| Continue | IDE-based agent integration |
-| OpenAI Agents SDK | Orchestration, handoffs and tracing |
-| Google ADK | Agent composition and hierarchical execution |
-| Microsoft Agent Framework | Agent workflows and persistence |
-| Mastra | TypeScript agent and workflow infrastructure |
-| AWS Strands Agents | Model-driven orchestration |
-| CrewAI | Multi-agent collaboration |
-| LlamaIndex | Data-oriented agent workflows |
-| Vercel AI SDK | Model interaction and tool-execution primitives |
-| Letta | Persistent identity and mutable agent memory |
-| OpenClaw | Persistent personal agents |
-| Hermes Agent | Long-term memory and cross-session execution |
-| Browser Use | Browser-oriented action execution |
-| Agent Zero | General-purpose autonomous environments |
-| AutoGPT | Autonomous task execution |
-| YC QM | Shared agent environments and organisational coordination |
-| LangGraph | Graph execution and checkpointing |
-| Temporal | Durable workflow execution |
-| Restate | Durable execution and service coordination |
-| DBOS | Database-backed durable execution |
-| AWS Bedrock AgentCore | Managed agent execution infrastructure |
+| [Claude Agent SDK](https://code.claude.com/docs/en/agent-sdk) | Context engineering, delegation and long-running execution |
+| [OpenCode](https://github.com/sst/opencode) | Model-independent coding-agent execution |
+| [Gemini CLI](https://github.com/google-gemini/gemini-cli) | Extensible terminal-based agents |
+| [Qwen Code](https://github.com/QwenLM/qwen-code) | Coding agents within open-model ecosystems |
+| [Mistral Vibe](https://github.com/mistralai/mistral-vibe) | Model-oriented coding agents |
+| [Goose](https://github.com/block/goose) | Extensible local agents and tool integration |
+| [Cline](https://github.com/cline/cline) | Human approval and IDE integration |
+| [Aider](https://github.com/Aider-AI/aider) | Repository representation and code editing |
+| [mini-SWE-agent](https://github.com/SWE-agent/mini-swe-agent) | Minimal coding-agent experiments |
+| [Continue](https://github.com/continuedev/continue) | IDE-based agent integration |
+| [OpenAI Agents SDK](https://github.com/openai/openai-agents-python) | Orchestration, handoffs and tracing |
+| [Google ADK](https://github.com/google/adk-python) | Agent composition and hierarchical execution |
+| [Microsoft Agent Framework](https://github.com/microsoft/agent-framework) | Agent workflows and persistence |
+| [Mastra](https://github.com/mastra-ai/mastra) | TypeScript agent and workflow infrastructure |
+| [AWS Strands Agents](https://github.com/strands-agents/sdk-python) | Model-driven orchestration |
+| [CrewAI](https://github.com/crewAIInc/crewAI) | Multi-agent collaboration |
+| [LlamaIndex](https://github.com/run-llama/llama_index) | Data-oriented agent workflows |
+| [Vercel AI SDK](https://github.com/vercel/ai) | Model interaction and tool-execution primitives |
+| [Letta](https://github.com/letta-ai/letta) | Persistent identity and mutable agent memory |
+| [OpenClaw](https://github.com/openclaw/openclaw) | Persistent personal agents |
+| [Hermes Agent](https://github.com/NousResearch/hermes-agent) | Long-term memory and cross-session execution |
+| [Browser Use](https://github.com/browser-use/browser-use) | Browser-oriented action execution |
+| [Agent Zero](https://github.com/frdel/agent-zero) | General-purpose autonomous environments |
+| [AutoGPT](https://github.com/Significant-Gravitas/AutoGPT) | Autonomous task execution |
+| [YC QM](https://labs.ycombinator.com/qm/) | Shared agent environments and organisational coordination |
+| [LangGraph](https://github.com/langchain-ai/langgraph) | Graph execution and checkpointing |
+| [Temporal](https://temporal.io/) | Durable workflow execution |
+| [Restate](https://restate.dev/) | Durable execution and service coordination |
+| [DBOS](https://www.dbos.dev/) | Database-backed durable execution |
+| [AWS Bedrock AgentCore](https://aws.amazon.com/bedrock/agentcore/) | Managed agent execution infrastructure |
 
 Several of these systems warrant their own investigations.
 
