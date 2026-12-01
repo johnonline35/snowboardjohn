@@ -186,7 +186,7 @@ test('internal links resolve', () => {
 test('every page is within the compressed weight budget', () => {
   for (const file of htmlFiles) {
     const html = readFileSync(file, 'utf-8');
-    // The budget excludes media (AGENTS.md). Rendered diagrams are images
+    // The budget excludes media by design. Rendered diagrams are images
     // that happen to travel inline as data URIs — collapse their payloads
     // before weighing, as an <img src> URL would not count either.
     const withoutMedia = html.replace(/data:image\/[^"']*/g, 'data:image/_');
