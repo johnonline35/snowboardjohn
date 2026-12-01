@@ -257,6 +257,6 @@ The answer may depend on the workload, the model, the scale at which the system 
 
 Some of the problems I'm interested in today may disappear before I've finished investigating them. Others may turn out to be familiar distributed systems problems with slightly different workload characteristics.
 
-We've spent much of the last few years working out how to make intelligence available to software. I'm curious about what happens to the software itself as we put more of that intelligence to work.
+We've spent much of the last few years working out how to make intelligence available to software. I want to understand how software infrastructure evolves as intelligence becomes one of its largest consumers.
 
 That's what I want to explore here.
