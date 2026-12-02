@@ -1,9 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
 import portrait from '../assets/portrait.jpg';
-import { publishedArticles, formatDate } from '../lib/writing';
+import { publishedArticles, noteNumbers, readingMinutes } from '../lib/writing';
 
 const posts = (await publishedArticles()).filter((post) => post.data.listed);
+const numbers = await noteNumbers();
 ---
 
 <Base
@@ -72,10 +73,9 @@ const posts = (await publishedArticles()).filter((post) => post.data.listed);
       posts.map((post) => (
         <li>
           <a href={`/writing/${post.id}/`} class="group block py-7">
-            <p class="annotation !tracking-[0.08em] !normal-case">
-              <time datetime={post.data.published.toISOString()}>
-                {formatDate(post.data.published)}
-              </time>
+            <p class="annotation">
+              {post.data.kind} {numbers.get(post.id)} / {post.data.tags[0] ?? 'notes'} ·{' '}
+              {readingMinutes(post.body)} min read
             </p>
             <h3 class="mt-1.5 text-[1.3rem] font-semibold tracking-tight !text-[var(--c-text)] group-hover:underline">
               {post.data.title}

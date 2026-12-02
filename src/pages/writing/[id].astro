@@ -2,7 +2,7 @@
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import ResearchFooter from '../../components/ResearchFooter.astro';
-import { publishedArticles, noteNumbers, formatDate } from '../../lib/writing';
+import { publishedArticles, noteNumbers } from '../../lib/writing';
 
 export async function getStaticPaths() {
   const posts = await publishedArticles();
@@ -43,10 +43,7 @@ const sourceUrl = `https://github.com/johnonline35/snowboardjohn/blob/main/src/c
         {post.data.description}
       </p>
       <p class="annotation mt-2.5 !tracking-[0.05em] !normal-case">
-        <time datetime={post.data.published.toISOString()}>
-          {formatDate(post.data.published)}
-        </time>
-        {' '}· <a href={mdUrl} class="!text-inherit underline hover:!text-[var(--c-accent)]">Markdown</a>
+        <a href={mdUrl} class="!text-inherit underline hover:!text-[var(--c-accent)]">Markdown</a>
         {' '}· <a href={sourceUrl} class="!text-inherit underline hover:!text-[var(--c-accent)]">Source</a>
       </p>
       {post.data.research && <ResearchFooter research={post.data.research} />}

@@ -13,11 +13,10 @@ export async function noteNumbers(): Promise<Map<string, string>> {
   return new Map(byAge.map((post, i) => [post.id, String(i + 1).padStart(3, '0')]));
 }
 
-export function formatDate(date: Date): string {
-  return date.toLocaleDateString('en-US', {
-    year: 'numeric',
-    month: 'long',
-    day: 'numeric',
-    timeZone: 'UTC',
-  });
+// Estimated reading time from the Markdown body at ~230 wpm, excluding
+// fenced blocks (code, mermaid and chart specs are looked at, not read).
+export function readingMinutes(body: string | undefined): number {
+  const prose = (body ?? '').replace(/```[\s\S]*?```/g, ' ');
+  const words = prose.split(/\s+/).filter(Boolean).length;
+  return Math.max(1, Math.round(words / 230));
 }
