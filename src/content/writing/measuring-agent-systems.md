@@ -13,9 +13,11 @@ I want to investigate some of those questions by looking at how existing agent s
 
 Before starting those experiments, I've been reading research on how these systems are evaluated, alongside engineering articles from teams building and operating them.
 
-My initial intention was to compare several harnesses, understand their implementations and measure their performance. Reading across this work has changed how I'm thinking about those experiments.
+My initial intention was to compare several harnesses, understand their implementations and measure their performance.
 
-I'm increasingly interested in how we measure the behaviour of agent systems in a way that helps us make better engineering decisions.
+What I hadn't appreciated was how much of their behaviour a benchmark could hide.
+
+Reading across this research has changed how I'm thinking about those experiments. I'm increasingly interested in how we measure the behaviour of agent systems in a way that helps us make better engineering decisions.
 
 ## Comparing agent harnesses
 
@@ -181,6 +183,8 @@ The operation succeeds, but the connection fails before the agent receives confi
 
 Depending on the operation and how the task is evaluated, the resulting state might satisfy the original success criteria even though the operation was performed twice.
 
+From the perspective of the benchmark, nothing went wrong.
+
 Anthropic discusses a related distinction in [Demystifying Evals for AI Agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents), explaining why evaluation should inspect the actual state of the environment rather than rely on the agent's account of what it accomplished.
 
 [Trial by Trace](https://arxiv.org/html/2610.32285) goes further, investigating the behaviour of harness mechanisms separately from task performance.
@@ -290,9 +294,7 @@ In the documentation workflow it examines, routing decisions account for 42.5% o
 
 The results suggest that there are workloads where specialising coordination decisions can materially reduce execution costs. The experiments cover a relatively narrow class of workflows, so I wouldn't assume the same savings are available in more general-purpose agents.
 
-What I find interesting across these investigations is that they concern something distinct from model capability.
-
-An agent's ability to accomplish a research task tells us relatively little about the computational workload it will generate in accomplishing it.
+What interests me across these investigations is that the work we give an agent and the workload it generates are two different things. We might know a great deal about the former and surprisingly little about the latter.
 
 To characterise that workload, I want to observe properties including:
 
@@ -387,9 +389,9 @@ I could run several hundred realistic research tasks and examine the relationshi
 
 The difficulty is that those tasks would also differ in complexity, information relevance, dependency depth and the amount of reasoning required.
 
-An alternative would be to construct a workload in which the volume of information returned by a tool is an explicit experimental parameter.
+An alternative would be to construct a workload in which the volume of information returned by a tool is an explicit experimental parameter. It would be deliberately less representative of real research.
 
-It would be less representative of real research, but considerably easier to investigate under controlled conditions.
+For some of these experiments, realism is a source of noise.
 
 LangChain describes its own approach to combining narrower tests with representative end-to-end tasks in [How We Benchmark Deep Agents](https://www.langchain.com/blog/how-we-benchmark-deep-agents).
 
@@ -515,11 +517,11 @@ flowchart TD
 
 I don't know how many historical trials were affected, how much consumption was omitted, or whether the problem affected any published evaluations.
 
-What I find interesting is that the measurement could be incorrect even if every other part of the system operated correctly.
+What I find interesting is that every other part of the system could have operated correctly. The agent might have completed its task. The provider might have accounted for every request. The benchmark might have verified the outcome.
 
-The agent might have completed its task. The provider might have accounted for every request. The benchmark might have verified the outcome.
+An entire branch of execution could disappear from the measurements without disappearing from the system.
 
-If I were comparing a harness that delegates extensively with one that doesn't, the missing observations could distort my understanding of their relative efficiency.
+If I were comparing a harness that delegates extensively with one that doesn't, I could end up attributing an improvement in efficiency to work that simply wasn't being measured.
 
 Harbor's [Agent Trajectory Interchange Format](https://github.com/harbor-framework/harbor/blob/main/rfcs/0001-trajectory-format.md), or ATIF, provides a common representation of execution trajectories across different harnesses.
 
@@ -596,7 +598,9 @@ These findings have implications for how inference infrastructure handles agent 
 
 An agent may repeatedly submit increasingly large contexts for inference without requiring a proportionate increase in newly computed KV state, provided that the serving infrastructure can reuse the relevant prefixes.
 
-Retaining that state, however, consumes memory that could otherwise serve other requests.
+Counting input tokens tells us how much information the agent submitted, but not how much of it the inference system had to process afresh.
+
+Retaining the previously computed state, however, consumes memory that could otherwise serve other requests.
 
 [Understanding KV Residency in Production-Scale Agentic LLM Workloads](https://arxiv.org/abs/2610.22863) examines this problem using traces from four Microsoft M365 workloads, comprising more than 121 million model calls.
 
